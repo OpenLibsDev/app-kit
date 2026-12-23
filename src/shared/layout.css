@@ -118,6 +118,8 @@ body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a Germ
 .ol-jump-open .ol-jump-text { max-width: 16rem; opacity: 1; margin-inline-start: .5rem; }
 .modal-open .ol-jump { display: none !important; }
 @media (max-width: 991.98px) { body:has(.ol-jump) > footer, body:has(.ol-jump) .ol-app-foot { padding-bottom: 5rem !important; } }
+/* in a window of OpenLibs OS the app's footer is not shown: the room is at the end of the app itself */
+@media (max-width: 991.98px) { .ol-in-os [data-ol-app]:has(.ol-jump) { padding-bottom: 5rem; } }
 @media (prefers-reduced-motion: reduce) { .ol-jump-text { transition: none; } }
 
 /* Toolbar button labels: shown next to the icon from 992 px; below that only the icon is seen, but the label stays
