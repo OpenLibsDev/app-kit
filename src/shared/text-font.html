@@ -1,0 +1,75 @@
+<!--
+  text-font.html — the site's one "text and font" block (the "Text and font"
+  column of the font-forge page), used by every module that has text:
+  src/shared/text-font.js renders the block below once per block, through the
+  template engine (shared/tpl.js), and wires it. A page, or an app's template,
+  that brings a block of the same name ("text-font") gets its own markup instead:
+  the same tf-* classes, any other classes or framework. Bootstrap classes only.
+  Ids are given per block by text-font.js (several blocks can live on one page),
+  so the markup here uses classes.
+-->
+<template data-block="text-font">
+  <div class="tf-block">
+    <div class="mb-3 tf-row-text">
+      <div class="d-flex align-items-center justify-content-between gap-2">
+        <label class="form-label tf-for-text" data-tf="textLabel">Text</label>
+        <button type="button" class="btn btn-sm btn-link p-0 mb-2 tf-share" disabled><i class="bi bi-share" aria-hidden="true"></i></button>
+      </div>
+      <textarea class="form-control tf-text" rows="4" spellcheck="false"></textarea>
+    </div>
+
+    <div class="mb-3 tf-row-family">
+      <label class="form-label tf-for-family" data-tf="fontLabel">Font</label>
+      <div class="input-group">
+        <!-- {families}: the fonts of the module (and the ones uploaded) -->
+        <select class="form-select tf-family"><option>{families}</option></select>
+        <button type="button" class="btn btn-outline-secondary tf-upload" data-tf-title="uploadFont">
+          <i class="bi bi-upload"></i>
+          <span class="d-none d-sm-inline ms-1" data-tf="uploadFontShort">Upload</span>
+        </button>
+      </div>
+      <input type="file" class="d-none tf-file" accept=".ttf,.otf,.woff,.woff2,.pfa,.pfb">
+      <div class="form-text tf-status" role="status"></div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-sm-5 tf-row-size">
+        <label class="form-label tf-for-size" data-tf="sizeLabel">Font size</label>
+        <div class="input-group">
+          <input type="number" class="form-control tf-size">
+          <span class="input-group-text tf-size-unit">px</span>
+        </div>
+      </div>
+      <div class="col-12 col-sm-7 tf-row-style">
+        <span class="form-label d-block" data-tf="styleLabel">Style</span>
+        <div class="btn-group w-100" role="group">
+          <input type="checkbox" class="btn-check tf-bold" autocomplete="off">
+          <label class="btn btn-outline-secondary fw-bold tf-for-bold" data-tf-title="bold">B</label>
+          <input type="checkbox" class="btn-check tf-italic" autocomplete="off">
+          <label class="btn btn-outline-secondary fst-italic tf-for-italic" data-tf-title="italic">I</label>
+          <input type="checkbox" class="btn-check tf-underline" autocomplete="off">
+          <label class="btn btn-outline-secondary text-decoration-underline tf-for-underline" data-tf-title="underline">U</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- a module's own controls for its text (e.g. alignment, text color) go here -->
+    <div class="mb-3 tf-extra d-none"></div>
+
+    <div class="mb-3 tf-row-letter">
+      <label class="form-label d-flex justify-content-between tf-for-letter">
+        <span data-tf="letterLabel">Letter spacing</span>
+        <span><output class="tf-letter-out">0</output> <span class="tf-letter-unit">px</span></span>
+      </label>
+      <input type="range" class="form-range tf-letter">
+    </div>
+
+    <div class="mb-0 tf-row-line">
+      <label class="form-label d-flex justify-content-between tf-for-line">
+        <span data-tf="lineLabel">Line height</span>
+        <output class="tf-line-out">1.2</output>
+      </label>
+      <input type="range" class="form-range tf-line">
+    </div>
+  </div>
+</template>

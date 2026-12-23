@@ -1,0 +1,167 @@
+/*!
+ * layout.css — the layout of every module page (linked from
+ * components/layout.html): a preview card and a column of settings cards,
+ * as in image-editor.
+ *
+ *   <div class="ol-layout d-flex flex-column flex-lg-row-reverse align-items-lg-start gap-3">
+ *     <div class="card shadow-sm ol-preview [ol-sticky]">…</div>
+ *     <div class="ol-panel d-flex flex-column gap-3">…settings cards…</div>
+ *   </div>
+ *
+ * The preview comes first in the markup, so it is on top on small screens;
+ * on large ones flex-lg-row-reverse puts it on the right and the settings on
+ * the left, in a fixed-width column (--ol-panel-w). ol-sticky keeps a preview that fits the
+ * screen in view while the settings scroll (not for long lists).
+ */
+.ol-preview{flex:1 1 auto;min-width:0;width:100%}
+/* Bootstrap has no min-width utility: a flex item that may get narrower than its text (a long file name shortened with "…") */
+.min-w-0{min-width:0!important}
+.ol-panel{width:100%;min-width:0}
+@media (min-width:992px){
+  .ol-panel{flex:0 0 var(--ol-panel-w,360px);width:var(--ol-panel-w,360px)}
+  .ol-sticky{position:sticky;top:12px}
+}
+
+/* ===== The frame of every app (app-kit/app-kit_tpl.html): two cards, the same in every app =====
+   "Result" (.ol-result) first in the markup: on top on small screens, on the right on large ones; "Settings"
+   (.ol-settings) on the left in a column of one width for all apps. App-Kit keeps the result in view (.ol-sticky)
+   while it fits the screen. The settings are sections that fold: <details class="ol-sec" open><summary>…</summary>
+   <div class="ol-sec-body">…</div></details>, or one block with padding (.ol-pad). */
+.ol-slot{display:contents}
+[data-ol-fill]{visibility:hidden}          /* a list ({popular}) the interface has not filled yet: never shown as "{popular}" */
+.ol-result{flex:1 1 auto;min-width:0;width:100%}
+.ol-settings{width:100%;min-width:0}
+@media (min-width:992px){
+  .ol-settings{flex:0 0 var(--ol-settings-w,400px);width:var(--ol-settings-w,400px)}
+}
+.ol-card-head{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding-top:.375rem;padding-bottom:.375rem}
+.ol-card-title{display:flex;align-items:center;gap:.5rem;min-width:0;margin:0;font-size:1rem;font-weight:600;line-height:1.3}
+.ol-card-title>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ol-card-actions{display:flex;align-items:center;gap:.25rem;margin-inline-start:auto}
+.ol-card-actions:empty{display:none}
+.ol-settings-body{padding:0}
+.ol-pad{padding:1rem}
+.ol-sec{border-top:1px solid var(--bs-border-color-translucent)}
+.ol-sec:first-child{border-top:0}
+.ol-sec>summary{display:flex;align-items:center;gap:.5rem;padding:.625rem 1rem;font-weight:600;cursor:pointer;list-style:none;user-select:none}
+.ol-sec>summary::-webkit-details-marker{display:none}
+.ol-sec>summary::after{content:"\F282";font-family:"bootstrap-icons";font-weight:400;margin-inline-start:auto;transition:transform .15s ease-in-out}
+.ol-sec[open]>summary::after{transform:rotate(-180deg)}
+.ol-sec>summary:hover{background-color:var(--bs-tertiary-bg)}
+.ol-sec>summary:focus-visible{outline:2px solid var(--bs-primary);outline-offset:-2px}
+.ol-sec>summary .bi{color:var(--bs-secondary-color)}
+.ol-sec-body{padding:.25rem 1rem 1rem}
+/* the text of a section of the Instructions window (piece "help-section"): no space under its last paragraph */
+.ol-help-body>:last-child{margin-bottom:0}
+
+/* a second part of the result (Recordings, Where it appears): a line across the card, a small title */
+.ol-part{border-top:1px solid var(--bs-border-color-translucent);margin:1rem -1rem 0;padding:1rem 1rem 0}
+.ol-part-title{margin:0 0 .5rem;font-size:.875rem;font-weight:600;color:var(--bs-secondary-color)}
+@media (prefers-reduced-motion:reduce){.ol-sec>summary::after{transition:none}}
+
+/* Color fields: until src/shared/color-picker.js turns an <input type="color"> into the shared picker, the browser's own
+   swatch would flash for a moment, so it stays invisible (its place is kept). Pickr's popups (.pcr-app, added to <body>
+   at once) are hidden here too: Pickr's own theme stylesheet, which hides them, arrives a moment later. */
+input[type="color"]:not([data-pickr]) { visibility: hidden; }
+.pcr-app { position: fixed; visibility: hidden; }
+.pcr-app.visible { visibility: visible; }
+
+/* The toolbar (App-Kit's frame): one line. Where it is wider than the screen it scrolls sideways (a finger, a trackpad, the
+   mouse wheel: app-kit.js wireToolbar), without a scrollbar, and its edge fades where buttons are hidden (.ol-tb-more-start
+   / -end); the padding keeps the buttons' focus ring inside the scrolled box. */
+.ol-tb { position: relative; /* the labels hidden below 992 px (absolute) stay inside it */ flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: .25rem; margin: -.25rem;
+         scrollbar-width: none; overscroll-behavior-x: contain; --ol-tb-fade: 2rem; }
+.ol-tb::-webkit-scrollbar { display: none; }
+.ol-tb > *, .ol-tb > .ol-slot > * { flex-shrink: 0; }
+.ol-tb.ol-tb-more-end { -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--ol-tb-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--ol-tb-fade)); }
+.ol-tb.ol-tb-more-start { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade)); }
+[dir="rtl"] .ol-tb.ol-tb-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade)); }
+[dir="rtl"] .ol-tb.ol-tb-more-start { -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--ol-tb-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--ol-tb-fade)); }
+.ol-tb.ol-tb-more-start.ol-tb-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade), #000 calc(100% - var(--ol-tb-fade)), transparent);
+                                         mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade), #000 calc(100% - var(--ol-tb-fade)), transparent); }
+
+/* Nothing sticks out of a button: a word longer than its button (a narrow window of the OS, large text) breaks inside it.
+   break-word changes no button's width; in a button of an icon over its text the text is no wider than the button. */
+body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a German heading) breaks rather than widen the page */
+.btn.flex-column > * { max-width: 100%; }
+/* A row of joined choices across the whole width (.btn-group.w-100): when the row itself is narrow (a phone, a window of the
+   OS, a side column), less padding, and a choice with a picture shows the picture over its words, so that every choice fits */
+.btn-group.w-100 { container-type: inline-size; }
+@container (max-width: 25rem) {
+  .btn-group.w-100 > .btn { --bs-btn-padding-x: .375rem; }
+  .btn-group.w-100 > .btn.d-inline-flex { flex-direction: column; }
+}
+@container (max-width: 15rem) { .btn-group.w-100 > .btn { --bs-btn-padding-x: .25rem; --bs-btn-font-size: .875rem; } }
+/* Nothing makes a page wider than its screen or window: a grid column is never wider than its grid (a long name in a list,
+   a microphone with a long name, would widen the whole card), and a list or a field is never wider than its place
+   (a long choice is cut short inside the list; the open list shows it whole) */
+.d-grid > * { min-width: 0; }
+/* a table that scrolls sideways keeps inside it what is placed on it (a label for screen readers in its header) */
+.table-responsive { position: relative; }
+/* a name of at most two lines, cut with "…" after that (a long name under a picture in a narrow button) */
+.ol-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; hyphens: auto; }
+.form-select, .form-control { max-width: 100%; }
+.form-select { text-overflow: ellipsis; }
+/* A label with its value at the other end ("Opacity … 80%"): never touching, and a long label wraps beside the value */
+.form-label.d-flex { column-gap: .5rem; }
+.form-label.d-flex > :first-child { min-width: 0; overflow-wrap: break-word; }
+
+/* The jump button (App-Kit's frame, app-kit.js wireJump): on a phone or a tablet, a round button in the bottom corner that
+   goes between the result and the settings; its words open beside the arrow for a moment (.ol-jump-open). Under Bootstrap's
+   menus (1000) and windows; none while a window is open. The page ends with room for it, so that it never covers the end. */
+.ol-jump { position: fixed; z-index: 990; inset-inline-end: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+           display: inline-flex; align-items: center; justify-content: center; height: 3rem; min-width: 3rem; max-width: calc(100vw - 2rem);
+           padding: 0 .875rem; border-radius: 1.5rem; line-height: 1; }
+.ol-jump > .bi { font-size: 1.25rem; flex-shrink: 0; }
+.ol-jump-text { max-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0;
+                transition: max-width .3s ease, opacity .2s ease, margin .3s ease; }
+.ol-jump-open .ol-jump-text { max-width: 16rem; opacity: 1; margin-inline-start: .5rem; }
+.modal-open .ol-jump { display: none !important; }
+@media (max-width: 991.98px) { body:has(.ol-jump) > footer, body:has(.ol-jump) .ol-app-foot { padding-bottom: 5rem !important; } }
+@media (prefers-reduced-motion: reduce) { .ol-jump-text { transition: none; } }
+
+/* Toolbar button labels: shown next to the icon from 992 px; below that only the icon is seen, but the label stays
+   readable for screen readers (the same rules as Bootstrap's .visually-hidden, only below lg). */
+@media (max-width: 991.98px) {
+  .ol-tb-label { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important;
+                 overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+}
+
+/* Contrast (WCAG AA 4.5:1) in the light theme: Bootstrap's grey text (#6c757d) on its light grey backgrounds (#f8f9fa)
+   gives 4.45:1 and its blue (#0d6efd) 4.27:1; one shade darker each passes (5.78:1 and 5.54:1). */
+:root:not([data-bs-theme="dark"]) { --bs-secondary-rgb: 92, 99, 106; --bs-link-color: #0b5ed7; --bs-link-color-rgb: 11, 94, 215; }
+:root:not([data-bs-theme="dark"]) .btn-outline-primary { --bs-btn-color: #0b5ed7; }
+:root:not([data-bs-theme="dark"]) .btn-outline-secondary { --bs-btn-color: #5c636a; }
+/* the same in the dark theme: Bootstrap's grey, blue and red text on #212529 give 3.3-3.4:1; its lighter shades pass */
+[data-bs-theme="dark"] { --bs-secondary-rgb: 160, 167, 174; }
+[data-bs-theme="dark"] .btn-outline-secondary { --bs-btn-color: #a0a7ae; }
+[data-bs-theme="dark"] .btn-outline-primary { --bs-btn-color: #6ea8fe; }
+[data-bs-theme="dark"] .text-primary { color: #6ea8fe !important; }
+[data-bs-theme="dark"] .text-danger { color: #ea868f !important; }
+[data-bs-theme="dark"] .btn-outline-danger { --bs-btn-color: #ea868f; }
+
+/* The swatches of the ready backgrounds in the shared "Background" block (image-forge_ui.js mountBackground): a small
+   square painted with the background's own CSS, set as --bf-swatch (no style attribute in the markup). */
+.bf-swatch { width: 2rem; height: 2rem; padding: 0; background: var(--bf-swatch); background-size: auto; display: inline-flex; align-items: center; justify-content: center; }
+.bf-swatch:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+/* the "Transparent" swatch: a light checkerboard, the usual sign of a transparent picture */
+.bf-swatch-clear { background: repeating-conic-gradient(#cfd4da 0 25%, #ffffff 0 50%) 0 0 / 0.75rem 0.75rem; }
+
+/* the fold "JSON" (Chart-Maker, QR-Code-Generator): a pointer over its title */
+.cursor-pointer { cursor: pointer; }
+
+/* a long app name in the app's top bar ends with "…" on a narrow phone instead of pushing the page sideways */
+.navbar-brand:has(> #appName) { min-width: 0; max-width: 100%; }
+#appName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* an app in a window of OpenLibs OS (?os=1, shared/os-link.js): the window shows the name, so
+   the app's own title bar, heading and strip go; the OS keeps its settings itself */
+.ol-in-os [data-ol-app] > [data-slot="appbar"], .ol-in-os [data-ol-app] [data-slot="intro"], .ol-in-os .ol-app-foot,
+.ol-in-os .ol-os-mark, .ol-in-os .ol-os-info, .ol-in-os .ol-os-load { display: none !important; }
+/* the mark of the OS settings (at the end of the title row) opens what they are: its arrow turns while that is open;
+   the OS itself needs no mark of its own settings */
+[data-ol-app="os"] .ol-os-mark, [data-ol-app="os"] .ol-os-info { display: none !important; }
+.ol-os-mark .badge { cursor: pointer; }
+.ol-os-chev { transition: transform .15s ease; }
+[aria-expanded="true"] > .ol-os-chev { transform: rotate(180deg); }
+.ol-in-os [data-ol-app] > .container-fluid.my-3 { margin-top: .75rem !important; }

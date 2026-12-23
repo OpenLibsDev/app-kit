@@ -1,0 +1,65 @@
+{
+  "name": "@openlibsdev/app-kit",
+  "version": "1.0.0",
+  "description": "The frame every OpenLibs app is built in: toolbar, undo and redo, journal, help, saving and opening projects, autosave, files between apps, 29 languages, light and dark themes, and the HTML template engine of the apps.",
+  "type": "module",
+  "main": "./src/app-kit/app-kit.js",
+  "module": "./src/app-kit/app-kit.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/app-kit/app-kit.js"
+    },
+    "./shared/*": "./src/shared/*",
+    "./icons/*": "./icons/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "icons",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "openlibs",
+    "app-kit",
+    "bootstrap",
+    "esm",
+    "browser",
+    "template",
+    "i18n",
+    "undo-redo",
+    "rtl"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "OpenLibs",
+    "url": "https://openlibs.dev"
+  },
+  "homepage": "https://github.com/OpenLibsDev/app-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OpenLibsDev/app-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OpenLibsDev/app-kit/issues"
+  },
+  "dependencies": {
+    "@openlibsdev/image-forge": "^1.1.0",
+    "@simonwep/pickr": "^1.10.2"
+  },
+  "peerDependencies": {
+    "bootstrap": "^5.3.0"
+  },
+  "peerDependenciesMeta": {
+    "bootstrap": {
+      "optional": true
+    }
+  }
+}

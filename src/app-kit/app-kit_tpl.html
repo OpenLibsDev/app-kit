@@ -1,0 +1,268 @@
+<!--
+  app-kit_tpl.html — the frame every OpenLibs app shares, the parent of each app's own template (x_tpl.html).
+  App-Kit (app-kit.js) puts it into the page with the app's blocks; on the site _inc/tpl.php renders the same markup
+  on the server. The rules (shared/tpl.js): a block <template data-block="name"> goes where an element has
+  data-slot="name" (the element stays, its children are replaced); without such a block the slot keeps its own
+  children. The app's template and the page can replace any block here; a change here appears in every app.
+
+  The blocks an app usually gives:
+    settings          the content of the "Settings" card: sections <details class="ol-sec" open><summary>…</summary>…</details>
+    result            the content of the "Result" card (the picture, the document, the player…)
+    result-bar        a row of tools above it (editors); result-foot: a line under it (page numbers, a status)
+    result-title, result-actions, settings-title, settings-actions   the cards' titles and their buttons on the right
+    tools-extra       more toolbar buttons (the toolbar is one line: on a narrow screen it scrolls sideways);
+                      above: a line over the two cards (a load error); below: what goes under them
+    modals-extra      the app's own windows and hidden helpers (a print area, a file input)
+    jump              the button that goes between the cards on a phone (an empty block: none, as in the OS)
+    export-body, import-body   the Export and Import windows (by default: the save block, the project file)
+    journal-extra     more in the Journal window, under the list (an engine's own log)
+  Values: {{slug}} {{title}} {{icon}} {{version}} {{module}} {{h1}} {{lead}} {{helpBtn}} {{helpTitle}}.
+  Texts: data-i18n keys of the app's locales, else of App-Kit's (app-kit/locales). Bootstrap 5 classes and icons.
+-->
+<template data-block="app">
+<div class="ol-app" data-ol-app="{{slug}}">
+  <div class="navbar border-bottom bg-body-tertiary" data-slot="appbar">
+    <div class="container-fluid">
+      <span class="navbar-brand d-flex align-items-center gap-2 mb-0">
+        <img id="appIcon" src="{{icon}}" width="28" height="28" alt="" class="flex-shrink-0">
+        <span id="appName" class="fw-semibold">{{title}}</span>
+      </span>
+      <!-- while the settings of the OS are kept in this browser: their mark at the end of the title row; a tap on it
+           tells under the title what they are, with "Open the OS" and "Remove" -->
+      <span class="ol-os-mark d-none align-items-center ms-auto" id="osMark">
+        <button type="button" class="badge rounded-pill text-bg-light border d-inline-flex align-items-center gap-1 fw-normal" id="osMarkBtn" aria-expanded="false" aria-controls="osMarkInfo" data-i18n-title="osMarkTitle" title="OpenLibs OS settings are kept in this browser">
+          <i class="bi bi-pc-display" aria-hidden="true"></i><span data-i18n="osMark">OS settings</span>
+          <span class="d-none align-items-center gap-1" id="osMarkWho"><span class="vr"></span><i class="bi bi-person" aria-hidden="true"></i><span class="fw-semibold" id="osMarkName"></span></span>
+          <i class="bi bi-chevron-down ol-os-chev" aria-hidden="true"></i>
+        </button>
+      </span>
+      <div class="ol-os-info w-100 small text-body-secondary pt-2 d-none" id="osMarkInfo">
+        <div data-i18n="osMarkTitle">OpenLibs OS settings are kept in this browser</div>
+        <div class="d-flex flex-wrap column-gap-3 row-gap-1 mt-1">
+          <a class="d-inline-flex align-items-center gap-1" id="osOpen" href="#"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span data-i18n="osOpen">Open the OS</span></a>
+          <button type="button" class="btn btn-link btn-sm p-0 link-danger d-inline-flex align-items-center gap-1 text-decoration-none" id="osRemove"><i class="bi bi-x-circle" aria-hidden="true"></i><span data-i18n="osRemove">Remove</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="navbar bg-body py-2 border-bottom ol-toolbar">
+    <div class="container-fluid">
+      <div class="d-flex gap-2 ol-tb" data-slot="toolbar">
+        <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-1" type="button" id="undoBtn" data-i18n-title="tbUndo" title="Undo">
+          <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+          <span class="ol-tb-label" data-i18n="tbUndo">Undo</span>
+        </button>
+        <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-1" type="button" id="redoBtn" data-i18n-title="tbRedo" title="Redo">
+          <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+          <span class="ol-tb-label" data-i18n="tbRedo">Redo</span>
+        </button>
+        <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-1" type="button" id="exportBtn" data-bs-toggle="modal" data-bs-target="#exportModal" data-i18n-title="tbExport" title="Export">
+          <i class="bi bi-box-arrow-up" aria-hidden="true"></i>
+          <span class="ol-tb-label" data-i18n="tbExport">Export</span>
+        </button>
+        <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-1" type="button" id="importBtn" data-bs-toggle="modal" data-bs-target="#importModal" data-i18n-title="tbImport" title="Import">
+          <i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>
+          <span class="ol-tb-label" data-i18n="tbImport">Import</span>
+        </button>
+        <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-1" type="button" id="journalBtn" data-bs-toggle="modal" data-bs-target="#journalModal" data-i18n-title="tbJournal" title="Journal">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>
+          <span class="ol-tb-label" data-i18n="tbJournal">Journal</span>
+        </button>
+        <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-1" type="button" id="helpBtn" title="{{helpBtn}}" data-bs-toggle="modal" data-bs-target="#helpModal">
+          <i class="bi bi-question-square" aria-hidden="true"></i>
+          <span class="ol-tb-label" id="helpBtnTxt">{{helpBtn}}</span>
+        </button>
+        <span class="ol-slot" data-slot="offline"></span>
+        <span class="ol-slot" data-slot="tools-extra"></span>
+      </div>
+      <div class="ol-slot" data-slot="offline-status"></div>
+    </div>
+  </div>
+
+  <div class="container-fluid my-3">
+    <div class="mb-3" data-slot="intro">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+        <h1 class="fs-2 fw-semibold mb-0" id="h1">{{h1}}</h1>
+        <span class="ol-slot" data-slot="version"><span class="badge rounded-pill text-body-secondary border font-monospace fw-normal">v{{version}}</span></span>
+      </div>
+      <p class="lead" id="lead">{{lead}}</p>
+    </div>
+    <div class="alert alert-danger d-none" id="olLoadError" role="alert"><span data-i18n="loadFailed">The app could not start.</span> <span id="olLoadErrorText"></span></div>
+    <div class="ol-slot" data-slot="above"></div>
+
+    <div class="ol-layout d-flex flex-column flex-lg-row-reverse align-items-lg-start gap-3">
+      <section class="card shadow-sm ol-result" id="olResult" aria-labelledby="olResultTitle">
+        <div class="card-header ol-card-head">
+          <h2 class="ol-card-title" id="olResultTitle" data-slot="result-title"><i class="bi bi-eye" aria-hidden="true"></i><span data-i18n="frameResult">Result</span></h2>
+          <div class="ol-card-actions" data-slot="result-actions"></div>
+        </div>
+        <div class="ol-slot" data-slot="result-bar"></div>
+        <div class="card-body ol-result-body" data-slot="result"></div>
+        <div class="ol-slot" data-slot="result-foot"></div>
+      </section>
+      <section class="card shadow-sm ol-settings" id="olSettings" aria-labelledby="olSettingsTitle">
+        <div class="card-header ol-card-head">
+          <h2 class="ol-card-title" id="olSettingsTitle" data-slot="settings-title"><i class="bi bi-sliders" aria-hidden="true"></i><span data-i18n="frameSettings">Settings</span></h2>
+          <div class="ol-card-actions" data-slot="settings-actions"></div>
+        </div>
+        <div class="card-body ol-settings-body" data-slot="settings"></div>
+      </section>
+    </div>
+    <div class="ol-slot" data-slot="below"></div>
+  </div>
+
+  <div class="modal fade" id="exportModal" tabindex="-1" aria-labelledby="exportTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 d-flex align-items-center gap-2" id="exportTitle"><i class="bi bi-box-arrow-up" aria-hidden="true"></i><span data-i18n="exportTitle">Export</span></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n-label="close" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" data-slot="export-body">
+          <p class="text-secondary small" data-i18n="exportDesc">Download the result or save the project to continue later.</p>
+          <div id="saveBlock" class="mb-3"></div>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-outline-primary d-inline-flex align-items-center justify-content-center gap-1" id="exportSaveBtn" data-bs-dismiss="modal"><i class="bi bi-save" aria-hidden="true"></i><span data-i18n="exportSave">Save project (.json)</span></button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 d-flex align-items-center gap-2" id="importTitle"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i><span data-i18n="importTitle">Import</span></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n-label="close" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" data-slot="import-body">
+          <p class="text-secondary small" data-i18n="importDesc">Load a project saved with Export.</p>
+          <div class="mb-3">
+            <label class="form-label" for="importProject" data-i18n="importProject">Project file (.json)</label>
+            <input id="importProject" type="file" class="form-control" accept="application/json,.json">
+          </div>
+          <button id="restoreWork" type="button" class="btn btn-outline-primary w-100 d-inline-flex align-items-center justify-content-center gap-1" data-bs-dismiss="modal" disabled><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span data-i18n="restoreWork">Restore unsaved work</span></button>
+          <div id="restoreWorkInfo" class="form-text text-center"></div>
+          <div class="ol-os-load border-top mt-3 pt-3">
+            <label class="form-label d-flex align-items-center gap-2" for="osSettingsFile"><i class="bi bi-pc-display" aria-hidden="true"></i><span data-i18n="osFile">OpenLibs OS settings (.json)</span></label>
+            <div class="input-group">
+              <input id="osSettingsFile" type="file" class="form-control" accept="application/json,.json" aria-describedby="osSettingsHint">
+              <button type="button" class="btn btn-outline-primary" id="osSettingsLoad" data-i18n="importLoad" disabled>Load</button>
+            </div>
+            <div class="form-text" id="osSettingsHint" data-i18n="osHint">Your profile and permissions from OpenLibs OS, for every app of this site in this browser.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="importSaveBtn" data-bs-dismiss="modal" data-i18n="importLoad">Load</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="journalModal" tabindex="-1" aria-labelledby="jrnTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-fullscreen-sm-down modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="overflow-hidden">
+            <h2 class="modal-title fs-5 d-flex align-items-center gap-2" id="jrnTitle"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-jrn="title">Journal</span></h2>
+            <div class="small text-body-secondary text-truncate" id="jrnApp"></div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" data-jrn-label="close" aria-label="Close"></button>
+        </div>
+        <div class="px-3 pt-3">
+          <div class="d-flex flex-wrap gap-1" role="group">
+            <button type="button" class="btn btn-sm btn-secondary d-inline-flex align-items-center gap-1" data-filter="all" aria-pressed="true"><span data-jrn="all">All</span><span class="badge text-bg-light" data-count="all">0</span></button>
+            <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" data-filter="error" aria-pressed="false"><i class="bi bi-x-octagon text-danger" aria-hidden="true"></i><span data-jrn="errors">Errors</span><span class="badge text-bg-secondary" data-count="error">0</span></button>
+            <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" data-filter="warn" aria-pressed="false"><i class="bi bi-exclamation-triangle text-warning" aria-hidden="true"></i><span data-jrn="warnings">Warnings</span><span class="badge text-bg-secondary" data-count="warn">0</span></button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <p class="small text-body-secondary mb-0 d-none" id="jrnEmpty"></p>
+          <ul class="list-group" id="journalBody" aria-live="polite"></ul>
+          <template id="jrnRowTpl"><li class="list-group-item d-flex gap-2 align-items-start"><i class="jrn-icon bi flex-shrink-0" role="img" data-ol-states="info: bi-info-circle text-secondary; ok: bi-check-circle text-success; warn: bi-exclamation-triangle text-warning; error: bi-x-octagon text-danger"></i><span class="jrn-msg flex-grow-1 small text-break"></span><span class="jrn-time font-monospace small text-body-secondary flex-shrink-0"></span></li></template>
+          <div class="ol-slot" data-slot="journal-extra"></div>
+        </div>
+        <div class="modal-footer flex-wrap">
+          <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" id="jrnCopy"><i class="bi bi-copy" aria-hidden="true"></i><span data-jrn="copy">Copy</span></button>
+          <button type="button" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1" id="jrnClear"><i class="bi bi-trash" aria-hidden="true"></i><span data-jrn="clear">Clear</span></button>
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal" data-jrn="close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpTitleTxt" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 d-flex align-items-center gap-2"><i class="bi bi-question-square" aria-hidden="true"></i><span id="helpTitleTxt">{{helpTitle}}</span></h2>
+          <button type="button" class="btn-close" id="helpX" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="accordion" id="helpAccordion"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="helpCloseTxt">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="osExtModal" tabindex="-1" aria-labelledby="osExtTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 d-flex align-items-center gap-2" id="osExtTitle"><i class="bi bi-shield-exclamation text-warning" aria-hidden="true"></i><span data-i18n="osExtTitle">Turn on external access?</span></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n-label="close" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p data-i18n="osExtText">These settings let files leave the browser in these ways:</p>
+          <ul id="osExtList"></ul>
+          <p class="small text-body-secondary mb-0" data-i18n="osExtNote">Turn it on only on your own device. Without it every app keeps your files in the browser.</p>
+        </div>
+        <div class="modal-footer flex-wrap">
+          <button type="button" class="btn btn-warning" id="osExtOn" data-i18n="osExtOn">Turn on</button>
+          <button type="button" class="btn btn-outline-primary" id="osExtOff" data-i18n="osExtOff">Load without external access</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- on a phone or a tablet, where the cards are one under the other: a round button in the corner goes from the result
+       to the settings and back, and from below the app back to it (app-kit.js wireJump sets its arrow and words);
+       an app without it gives an empty block "jump" -->
+  <div class="ol-slot" data-slot="jump"><button type="button" class="btn btn-primary shadow ol-jump d-lg-none d-print-none" id="olJump" hidden><i class="bi bi-arrow-down" aria-hidden="true"></i><span class="ol-jump-text"></span></button></div>
+  <div class="ol-slot" data-slot="modals-extra"></div>
+  <div class="ol-slot" data-slot="footer"></div>
+</div>
+</template>
+
+<!-- one section of the Instructions window (shared/help-modal.js copies it per section): data-help marks the title,
+     the part that opens and closes, and the text; data-ol-states the look when it is open or closed -->
+<template data-block="help-section">
+<div class="accordion-item">
+  <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" aria-expanded="false" data-help="title" data-ol-states="open: ; closed: collapsed"></button></h2>
+  <div class="accordion-collapse collapse" data-bs-parent="#helpAccordion" data-help="panel" data-ol-states="open: show; closed: "><div class="accordion-body ol-help-body" data-help="body"></div></div>
+</div>
+</template>
+<!-- a paragraph of an instruction written as plain text (one per line) -->
+<template data-block="help-para"><p></p></template>
+<!-- one line of the "Turn on external access?" window: a way the settings file lets files out of the browser -->
+<template data-block="os-ext-item"><li></li></template>
+
+<!-- the strip under the app: its icon, the library's name and version (the site puts it at the end of the page) -->
+<template data-block="footer">
+<div class="navbar border-top bg-body-tertiary mt-4 ol-app-foot">
+  <div class="container-fluid d-flex flex-wrap gap-2 justify-content-between small text-secondary">
+    <span class="d-flex align-items-center gap-2"><img src="{{icon}}" width="18" height="18" alt="" class="flex-shrink-0"><span>{{module}}</span></span>
+    <span><span data-i18n="footerVersion">Version</span> <span id="footVersion">{{version}}</span></span>
+  </div>
+</div>
+</template>
