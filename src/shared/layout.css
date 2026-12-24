@@ -151,6 +151,18 @@ body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a Germ
 .bf-swatch:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
 /* the "Transparent" swatch: a light checkerboard, the usual sign of a transparent picture */
 .bf-swatch-clear { background: repeating-conic-gradient(#cfd4da 0 25%, #ffffff 0 50%) 0 0 / 0.75rem 0.75rem; }
+/* where a color stands in a gradient (the same block): a slider whose track is the gradient (--bf-track) and whose knob
+   is the color itself (--bf-thumb), ringed in white so it shows on any color; its words before it, its % after it */
+.form-range.bf-stop-at { flex: 1 1 auto; width: auto; min-width: 0; }
+.form-range.bf-stop-at::-webkit-slider-runnable-track { background: var(--bf-track, var(--bs-secondary-bg)); }
+.form-range.bf-stop-at::-moz-range-track { background: var(--bf-track, var(--bs-secondary-bg)); }
+.form-range.bf-stop-at::-webkit-slider-thumb, .form-range.bf-stop-at::-webkit-slider-thumb:active { box-sizing: border-box; background: var(--bf-thumb, var(--bs-primary)); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .35); }
+.form-range.bf-stop-at::-moz-range-thumb, .form-range.bf-stop-at::-moz-range-thumb:active { box-sizing: border-box; background: var(--bf-thumb, var(--bs-primary)); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), 0 1px 3px rgba(0, 0, 0, .35); }
+.form-range.bf-stop-at:focus::-webkit-slider-thumb { box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), 0 0 0 .25rem rgba(var(--bs-primary-rgb), .35); }
+.form-range.bf-stop-at:focus::-moz-range-thumb { box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), 0 0 0 .25rem rgba(var(--bs-primary-rgb), .35); }
+.bf-stop-out { min-width: 5ch; text-align: end; font-variant-numeric: tabular-nums; }
+/* a narrow window: the color's name field gives way, so its remove button stays inside */
+.bf-stop .cp-group { min-width: 0; }
 
 /* the fold "JSON" (Chart-Maker, QR-Code-Generator): a pointer over its title */
 .cursor-pointer { cursor: pointer; }
