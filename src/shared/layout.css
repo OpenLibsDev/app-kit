@@ -83,6 +83,9 @@ input[type="color"]:not([data-pickr]) { visibility: hidden; }
 /* Nothing sticks out of a button: a word longer than its button (a narrow window of the OS, large text) breaks inside it.
    break-word changes no button's width; in a button of an icon over its text the text is no wider than the button. */
 body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a German heading) breaks rather than widen the page */
+/* on a phone or in a narrow window of the OS such a word is first hyphenated, where the browser knows the language
+   ("Перену-меровать", "Geschwin-digkeit"): it breaks without a hyphen only where it does not */
+@media (max-width: 575.98px) { .btn { -webkit-hyphens: auto; hyphens: auto; } }
 .btn.flex-column > * { max-width: 100%; }
 /* A row of joined choices across the whole width (.btn-group.w-100): when the row itself is narrow (a phone, a window of the
    OS, a side column), less padding, and a choice with a picture shows the picture over its words, so that every choice fits */
