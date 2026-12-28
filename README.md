@@ -6,6 +6,13 @@
 
 [Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/app-kit) · [All OpenLibs libraries](https://openlibs.dev/en/lib/) · [The apps](https://openlibs.dev/en/app/)
 
+<a href="https://github.com/OpenLibsDev/app-kit/tree/main/demo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenLibsDev/app-kit/main/.github/screenshots/dark.png">
+    <img src="https://raw.githubusercontent.com/OpenLibsDev/app-kit/main/.github/screenshots/light.png" alt="The App-Kit demo: a greeting card app built on App-Kit" width="880">
+  </picture>
+</a>
+
 Every app on [openlibs.dev](https://openlibs.dev) is its library plus an interface built on App-Kit: the app writes only its own part, App-Kit gives the rest the same in every app —
 
 - the frame: a title bar, a toolbar that is one line (it scrolls sideways on a phone), the "Settings" and "Result" cards, the windows, a button that jumps between the settings and the result;
