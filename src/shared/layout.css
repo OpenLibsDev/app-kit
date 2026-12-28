@@ -38,6 +38,9 @@
 .ol-card-title{display:flex;align-items:center;gap:.5rem;min-width:0;margin:0;font-size:1rem;font-weight:600;line-height:1.3}
 .ol-card-title>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ol-card-actions{display:flex;align-items:center;gap:.25rem;margin-inline-start:auto}
+/* a text there that can be cut (the PDF editor's file name: "ファイルが開かれていません") takes only the room the card's title
+   leaves, so it is cut and the title stays whole */
+.ol-card-actions:has(>.text-truncate){flex:1 1 0;min-width:0;justify-content:flex-end}
 .ol-card-actions:empty{display:none}
 .ol-settings-body{padding:0}
 .ol-pad{padding:1rem}
@@ -170,6 +173,10 @@ body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a Germ
 /* a long app name in the app's top bar ends with "…" on a narrow phone instead of pushing the page sideways */
 .navbar-brand:has(> #appName) { min-width: 0; max-width: 100%; }
 #appName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* a very narrow screen (a narrow OS window, 262 points; a phone with the browser's bar at its side, 220): a half-width column that holds
+   words (a switch's label: "Am Raster ausrichten") takes the whole width */
+@media (max-width: 279.98px) { .ol-col-narrow { flex: 0 0 auto; width: 100%; } }
 
 /* an app in a window of OpenLibs OS (?os=1, shared/os-link.js): the window shows the name, so
    the app's own title bar, heading and strip go; the OS keeps its settings itself */
