@@ -52,7 +52,7 @@
  "osHint": "Seu perfil e suas permissões do OpenLibs OS, para todos os aplicativos deste site neste navegador.",
  "osExtTitle": "Ativar o acesso externo?",
  "osExtText": "Estas configurações permitem que os arquivos saiam do navegador destas formas:",
- "osExtNote": "Ative apenas no seu próprio dispositivo. Sem isso, todos os aplicativos mantêm seus arquivos no navegador.",
+ "osExtNote": "Neste dispositivo ele está desligado agora. Sem isso, os aplicativos mantêm seus arquivos no navegador.",
  "osExtOn": "Ativar",
  "osExtOff": "Carregar sem acesso externo",
  "osExt.device": "Enviar arquivos para outros aplicativos do dispositivo (o menu de compartilhamento do sistema: e-mail, mensageiros, nuvem)",

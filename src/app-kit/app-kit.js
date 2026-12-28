@@ -55,7 +55,7 @@ import { canRead, readButton } from "../shared/read-aloud.js";      // "Read alo
 import { createAutosave, wireRestore } from "../shared/autosave.js";
 import { wireShare, deliver, slotsFor } from "../shared/share.js";   // the apps pass saved files to each other ("Open in another app")
 import { inOs, linkToOs } from "../shared/os-link.js";               // the app in a window of the OS
-import { osSettings, readOsSettings, externalOn, saveOsSettings, removeOsSettings, onOsSettings, mayAdmin } from "../shared/os-settings.js";
+import { osSettings, readOsSettings, externalOn, externalAllowed, saveOsSettings, removeOsSettings, onOsSettings, mayAdmin } from "../shared/os-settings.js";
 import { saveFile } from "@openlibsdev/image-forge";   // the one place of the site that saves files
 import { appLink, appIcon } from "../shared/places.js";   // where the other apps and their icons are
 import { loadBlocks, pageBlocks, render, block, fill, refill, state } from "../shared/tpl.js";   // the templates: app-kit_tpl.html + the app's x_tpl.html
@@ -716,12 +716,13 @@ export async function createApp(opts) {
             if (!s) { log("error", named("osBad", f.name)); return; }
             // another user of the OS is the administrator: the file gives no rights here
             if (s.admin === true && !mayAdmin()) s = Object.assign({}, s, { admin: false });
-            const ext = externalOn(s);
+            // external access the file turns on that is off here now (from the start it is on): the person sees what it
+            // lets out of the browser, and agrees, or loads without it (it stays off, as it is)
+            const ext = externalOn(s).filter(function (k) { return !externalAllowed(k); });
             if (ext.length) {
-                // external access: the person sees what it lets out of the browser, and agrees, or loads without it
                 const ok = await askExternal(ext);
                 if (ok === null) return;
-                if (!ok) s = Object.assign({}, s, { external: { device: false, cloud: false, url: false, api: false } });
+                if (!ok) { const off = Object.assign({}, s.external); ext.forEach(function (k) { off[k] = false; }); s = Object.assign({}, s, { external: off }); }
             }
             s.layoutPending = true;      // the OS takes the folders and shortcuts of the file the next time it starts
             if (!saveOsSettings(s)) { log("error", named("osBad", f.name)); return; }

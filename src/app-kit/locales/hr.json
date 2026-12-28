@@ -52,7 +52,7 @@
  "osHint": "Vaš profil i dopuštenja iz sustava OpenLibs OS – za sve aplikacije ovog web-mjesta u ovom pregledniku.",
  "osExtTitle": "Uključiti vanjski pristup?",
  "osExtText": "Ove postavke dopuštaju datotekama da napuste preglednik na ove načine:",
- "osExtNote": "Uključite ga samo na vlastitom uređaju. Bez njega sve aplikacije čuvaju vaše datoteke u pregledniku.",
+ "osExtNote": "Na ovom je uređaju sada isključen. Bez njega aplikacije čuvaju vaše datoteke u pregledniku.",
  "osExtOn": "Uključi",
  "osExtOff": "Učitaj bez vanjskog pristupa",
  "osExt.device": "Slanje datoteka drugim aplikacijama uređaja (sistemski izbornik dijeljenja: e-pošta, poruke, oblak)",

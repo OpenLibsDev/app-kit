@@ -52,7 +52,7 @@
  "osHint": "Il tuo profilo e i tuoi permessi da OpenLibs OS, per tutte le app di questo sito in questo browser.",
  "osExtTitle": "Attivare l’accesso esterno?",
  "osExtText": "Queste impostazioni permettono ai file di uscire dal browser in questi modi:",
- "osExtNote": "Attivalo solo sul tuo dispositivo. Senza di esso tutte le app tengono i tuoi file nel browser.",
+ "osExtNote": "Su questo dispositivo ora è disattivato. Senza di esso le app tengono i tuoi file nel browser.",
  "osExtOn": "Attiva",
  "osExtOff": "Carica senza accesso esterno",
  "osExt.device": "Inviare file ad altre app del dispositivo (il menu di condivisione del sistema: e-mail, messaggistica, cloud)",

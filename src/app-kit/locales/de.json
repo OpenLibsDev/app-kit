@@ -52,7 +52,7 @@
  "osHint": "Ihr Profil und Ihre Berechtigungen aus OpenLibs OS – für alle Apps dieser Website in diesem Browser.",
  "osExtTitle": "Externen Zugriff einschalten?",
  "osExtText": "Mit diesen Einstellungen können Dateien den Browser auf diese Weise verlassen:",
- "osExtNote": "Schalten Sie ihn nur auf Ihrem eigenen Gerät ein. Ohne ihn behalten alle Apps Ihre Dateien im Browser.",
+ "osExtNote": "Auf diesem Gerät ist er gerade ausgeschaltet. Ohne ihn behalten die Apps Ihre Dateien im Browser.",
  "osExtOn": "Einschalten",
  "osExtOff": "Ohne externen Zugriff laden",
  "osExt.device": "Dateien an andere Apps dieses Geräts senden (das Teilen-Menü des Systems: E-Mail, Messenger, Cloud-Speicher)",

@@ -52,7 +52,7 @@
  "osHint": "Profil dan izin Anda dari OpenLibs OS, untuk semua aplikasi situs ini di peramban ini.",
  "osExtTitle": "Aktifkan akses eksternal?",
  "osExtText": "Setelan ini memungkinkan file keluar dari peramban dengan cara berikut:",
- "osExtNote": "Aktifkan hanya di perangkat Anda sendiri. Tanpanya, semua aplikasi menyimpan file Anda di peramban.",
+ "osExtNote": "Di perangkat ini akses itu sedang mati. Tanpanya, aplikasi menyimpan file Anda di peramban.",
  "osExtOn": "Aktifkan",
  "osExtOff": "Muat tanpa akses eksternal",
  "osExt.device": "Mengirim file ke aplikasi lain di perangkat (menu bagikan sistem: email, aplikasi pesan, penyimpanan awan)",

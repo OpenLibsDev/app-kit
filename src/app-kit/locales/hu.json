@@ -52,7 +52,7 @@
  "osHint": "Az Ön profilja és engedélyei az OpenLibs OS-ből – a webhely összes alkalmazásához ebben a böngészőben.",
  "osExtTitle": "Bekapcsolja a külső hozzáférést?",
  "osExtText": "Ezekkel a beállításokkal a fájlok így hagyhatják el a böngészőt:",
- "osExtNote": "Csak a saját eszközén kapcsolja be. Nélküle minden alkalmazás a böngészőben tartja a fájljait.",
+ "osExtNote": "Ezen az eszközön most ki van kapcsolva. Nélküle az alkalmazások a böngészőben tartják a fájljait.",
  "osExtOn": "Bekapcsolás",
  "osExtOff": "Betöltés külső hozzáférés nélkül",
  "osExt.device": "Fájlok küldése az eszköz más alkalmazásainak (a rendszer megosztás menüje: e-mail, üzenetküldők, felhőtárhelyek)",

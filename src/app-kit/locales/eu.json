@@ -52,7 +52,7 @@
  "osHint": "OpenLibs OS-eko zure profila eta baimenak, gune honetako aplikazio guztietarako nabigatzaile honetan.",
  "osExtTitle": "Kanpoko sarbidea aktibatu?",
  "osExtText": "Ezarpen hauei esker fitxategiek nabigatzailea modu hauetan utz dezakete:",
- "osExtNote": "Aktibatu zure gailuan bakarrik. Hura gabe, aplikazio guztiek zure fitxategiak nabigatzailean gordetzen dituzte.",
+ "osExtNote": "Gailu honetan desaktibatuta dago orain. Hura gabe, aplikazioek zure fitxategiak nabigatzailean gordetzen dituzte.",
  "osExtOn": "Aktibatu",
  "osExtOff": "Kargatu kanpoko sarbiderik gabe",
  "osExt.device": "Fitxategiak gailuko beste aplikazio batzuetara bidali (sistemaren partekatze-menua: posta, mezularitza, hodeiak)",

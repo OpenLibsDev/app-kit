@@ -52,7 +52,7 @@
  "osHint": "Profilul și permisiunile dvs. din OpenLibs OS, pentru toate aplicațiile acestui site în acest browser.",
  "osExtTitle": "Activați accesul extern?",
  "osExtText": "Aceste setări permit fișierelor să părăsească browserul în aceste moduri:",
- "osExtNote": "Activați-l doar pe propriul dispozitiv. Fără el, toate aplicațiile vă păstrează fișierele în browser.",
+ "osExtNote": "Pe acest dispozitiv este oprit acum. Fără el, aplicațiile vă păstrează fișierele în browser.",
  "osExtOn": "Activează",
  "osExtOff": "Încarcă fără acces extern",
  "osExt.device": "Trimiterea fișierelor către alte aplicații ale dispozitivului (meniul de partajare al sistemului: e-mail, mesagerie, stocare în cloud)",

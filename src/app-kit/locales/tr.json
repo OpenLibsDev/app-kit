@@ -52,7 +52,7 @@
  "osHint": "OpenLibs OS’taki profiliniz ve izinleriniz; bu sitenin tüm uygulamaları için, bu tarayıcıda.",
  "osExtTitle": "Dış erişim açılsın mı?",
  "osExtText": "Bu ayarlar dosyaların tarayıcıdan şu yollarla çıkmasına izin verir:",
- "osExtNote": "Yalnızca kendi cihazınızda açın. Bu olmadan tüm uygulamalar dosyalarınızı tarayıcıda tutar.",
+ "osExtNote": "Bu cihazda şu an kapalı. Bu olmadan uygulamalar dosyalarınızı tarayıcıda tutar.",
  "osExtOn": "Aç",
  "osExtOff": "Dış erişim olmadan yükle",
  "osExt.device": "Dosyaları cihazın diğer uygulamalarına gönderme (sistemin paylaşım menüsü: e-posta, mesajlaşma, bulut depolama)",

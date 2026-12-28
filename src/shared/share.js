@@ -17,7 +17,7 @@
  * Texts: shared/locales/share/<lang>.json. Used by App-Kit (wireShare). An ES module. License: MIT.
  */
 import { Toast } from "bootstrap";
-import { externalAllowed } from "./os-settings.js";   // what an administrator allowed outside the browser
+import { externalAllowed } from "./os-settings.js";   // the external access of the OS settings (on from the start)
 import { inOs } from "./os-link.js";                  // inside the OS a saved file goes to the OS (os-link.js), not to this window
 import { appPage, appIcon } from "./places.js";       // where the other apps are (on this site only: the file goes through its storage)
 
@@ -203,8 +203,8 @@ async function offer(blob, name, self, made) {
     if (!blob.type && typeOf("", name)) blob = new Blob([blob], { type: typeOf("", name) });
     const apps = appsOf(kind).filter((s) => s !== self);
     const file = typeof File === "function" ? new File([blob], name, { type: blob.type }) : null;
-    // the system share menu (mail, messengers, cloud drives) only where an administrator allowed it (OS settings):
-    // by default a saved file goes only to the site's own apps, and never leaves the browser by accident
+    // the system share menu (mail, messengers, cloud drives: the other apps of the device), where the browser can send
+    // files: on from the start, unless "Other apps of this device" is turned off in the OS settings
     const canSend = externalAllowed("device") && !!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
     if (!apps.length && !canSend) return;
     await texts(langNow || document.documentElement.lang || "en");

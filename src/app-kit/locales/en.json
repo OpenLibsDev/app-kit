@@ -52,7 +52,7 @@
  "osHint": "Your profile and permissions from OpenLibs OS, for every app of this site in this browser.",
  "osExtTitle": "Turn on external access?",
  "osExtText": "These settings let files leave the browser in these ways:",
- "osExtNote": "Turn it on only on your own device. Without it every app keeps your files in the browser.",
+ "osExtNote": "On this device it is turned off now. Without it the apps keep your files in the browser.",
  "osExtOn": "Turn on",
  "osExtOff": "Load without external access",
  "osExt.device": "Send files to other apps of this device (the system share menu: mail, messengers, cloud drives)",

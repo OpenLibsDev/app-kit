@@ -10,18 +10,21 @@
  *   osSettings()       -> the settings object, or null when there are none
  *   osProfile()        -> { sex: "male" | "female" | "", age, height, weight, birthDate } | null
  *                         (height in cm, weight in kg; age in years, counted from birthDate "YYYY-MM-DD" when given)
- *   externalAllowed(kind) -> true only when the OS settings make the person an administrator (admin: true) and turn
- *                         this external access on (external: { device, cloud, url, api }): "device" = the system share
- *                         menu (other apps of the device: messengers, mail, cloud drives), "cloud", "url", "api".
- *                         Without OS settings it is always false: files go only between the site's apps and the
- *                         person's own files (downloads), and never leave the browser by accident.
+ *   externalAllowed(kind) -> whether this external access is on: the person is an administrator (admin: true) and it
+ *                         is on (external: { device, cloud, url, api }): "device" = the system share menu (other apps
+ *                         of the device: messengers, mail, cloud drives), "url" = files and libraries from internet
+ *                         addresses, "cloud" and "api" (not there yet). From the start (no OS settings yet, or
+ *                         settings of version 1) the person is the administrator and "device" and "url" are on;
+ *                         whoever does not want it turns it off in the OS. A user added by the administrator has no
+ *                         rights until the administrator gives them.
  *   onOsSettings(fn)   -> fn(settings | null) when they change (in this page, or in another tab of this browser)
  *   readOsSettings(text) -> the settings in the text of a settings file, or null when it is not one
- *   externalOn(s)      -> the external access the settings s turn on: ["device", "url", …] (an administrator's only)
+ *   externalOn(s)      -> the external access the settings s turn on: ["device", "url", …] (an administrator's only;
+ *                         settings of version 1 as from the start, see upgrade)
  *   saveOsSettings(s)  -> keeps them in this browser for every page of the site (the OS, and the settings file
  *                         loaded in any app); removeOsSettings() forgets them (every app works as without them)
- * A settings file (the OS saves it): { "openlibs": "os-settings", "version": 1, "profile": {…}, "admin": false,
- *   "external": { "device": false, "cloud": false, "url": false, "api": false }, "appearance": {…}, "files": {…},
+ * A settings file (the OS saves it): { "openlibs": "os-settings", "version": 2, "profile": {…}, "admin": true,
+ *   "external": { "device": true, "cloud": false, "url": true, "api": false }, "appearance": {…}, "files": {…},
  *   "layout": {…}, "voice": { "voices": { "<language>": "<voice id>" }, "rate": 1, "local": false, "notes": false } }
  *   (only the OS reads appearance, files and layout; the voice is also how the blog reads an article aloud:
  *   assets/site/listen.js takes the voice chosen for the page's language, the speed and "only this device's voices").
@@ -43,11 +46,30 @@
  */
 const KEY = "openlibs-os", EVENT = "ol:os-settings", KINDS = ["device", "cloud", "url", "api"];
 const USERS = "openlibs-os-users", MAIN = "main";
+/* From the start (version 2) the person is the administrator and the external access there is is on: whoever does
+   not want it turns it off. "cloud" and "api" are not there yet: off until they come. */
+const VERSION = 2, EXTERNAL_DEFAULTS = Object.freeze({ device: true, cloud: false, url: true, api: false });
 
+/* Settings of version 1 (or of no version) had everything off from the start: they become version 2, the external
+   access as from the start now (an access that was on stays on). admin: whether a user without the rights gets them
+   (the only user of this browser, as from the start); a user who had them keeps them. A settings file keeps its
+   word about the rights: loaded, it gives what it says. */
+function upgrade(s, admin) {
+    if (!s || +s.version >= VERSION) return s;
+    const was = plainObject(s.external) ? s.external : {}, out = Object.assign({}, s, { version: VERSION, external: Object.assign({}, EXTERNAL_DEFAULTS) });
+    KINDS.forEach(function (k) { if (was[k] === true) out.external[k] = true; });
+    if (s.admin !== true) out.admin = !!admin;
+    return out;
+}
+/* another user of this browser has administrator rights (then nobody else gets them from the start) */
+function othersAdmin() {
+    const l = readUsers();
+    return l.users.some(function (u) { return u.id !== l.current && plainObject(u.settings) && u.settings.admin === true; });
+}
 function read() {
     try {
         const s = JSON.parse(localStorage.getItem(KEY) || "null");
-        return s && typeof s === "object" && !Array.isArray(s) ? s : null;
+        return s && typeof s === "object" && !Array.isArray(s) ? upgrade(s, readUsers().users.length < 2) : null;
     } catch (_) { return null; }
 }
 function osSettings() { return read(); }
@@ -76,7 +98,8 @@ function osProfile() {
 }
 function externalAllowed(kind) {
     const s = read();
-    return !!(s && s.admin === true && s.external && typeof s.external === "object" && s.external[kind] === true);
+    if (!s) return !othersAdmin() && EXTERNAL_DEFAULTS[kind] === true;      // nothing set yet: as from the start
+    return s.admin === true && Object.assign({}, EXTERNAL_DEFAULTS, plainObject(s.external) ? s.external : {})[kind] === true;
 }
 function onOsSettings(fn) {
     if (typeof fn !== "function") return function () {};
@@ -86,17 +109,20 @@ function onOsSettings(fn) {
     window.addEventListener(EVENT, here);
     return function () { window.removeEventListener("storage", h); window.removeEventListener(EVENT, here); };
 }
-/* the settings in the text of a settings file: a plain object marked "openlibs": "os-settings", else null */
+/* the settings in the text of a settings file: a plain object marked "openlibs": "os-settings", else null (a file of
+   version 1 as version 2: its external access as from the start, its rights as it says) */
 function readOsSettings(text) {
     let s = null;
     try { s = typeof text === "string" ? JSON.parse(text) : text; } catch (_) { return null; }
     if (!s || typeof s !== "object" || Array.isArray(s) || s.openlibs !== "os-settings") return null;
-    return s;
+    return upgrade(s, false);
 }
 /* the external access these settings turn on (only an administrator's settings turn any on) */
 function externalOn(s) {
-    if (!s || s.admin !== true || !s.external || typeof s.external !== "object") return [];
-    return KINDS.filter(function (k) { return s.external[k] === true; });
+    s = upgrade(s, false);
+    if (!s || s.admin !== true) return [];
+    const ext = Object.assign({}, EXTERNAL_DEFAULTS, plainObject(s.external) ? s.external : {});
+    return KINDS.filter(function (k) { return ext[k] === true; });
 }
 function changed() { try { window.dispatchEvent(new CustomEvent(EVENT)); } catch (_) {} }
 function saveOsSettings(s) {
@@ -132,7 +158,7 @@ function osUsers() {
     const l = readUsers(), cur = read();
     return { current: l.current, users: l.users.map(function (u) {
         const me = u.id === l.current;
-        return { id: u.id, created: +u.created || 0, current: me, settings: me ? cur : (plainObject(u.settings) ? u.settings : null) };
+        return { id: u.id, created: +u.created || 0, current: me, settings: me ? cur : (plainObject(u.settings) ? upgrade(u.settings, false) : null) };
     }) };
 }
 function osUserSettings(id) {
@@ -180,9 +206,10 @@ function mayAdmin() {
 
 export { osSettings, osProfile, externalAllowed, onOsSettings, readOsSettings, externalOn, saveOsSettings, removeOsSettings,
          osUsers, osUser, osUserSettings, saveOsUser, addOsUser, switchOsUser, removeOsUser, mayAdmin,
-         KEY as OS_SETTINGS_KEY, USERS as OS_USERS_KEY, KINDS as EXTERNAL_KINDS };
+         KEY as OS_SETTINGS_KEY, USERS as OS_USERS_KEY, KINDS as EXTERNAL_KINDS, EXTERNAL_DEFAULTS, VERSION as OS_SETTINGS_VERSION };
 export default { osSettings: osSettings, osProfile: osProfile, externalAllowed: externalAllowed, onOsSettings: onOsSettings,
                  readOsSettings: readOsSettings, externalOn: externalOn, saveOsSettings: saveOsSettings, removeOsSettings: removeOsSettings,
                  osUsers: osUsers, osUser: osUser, osUserSettings: osUserSettings, saveOsUser: saveOsUser, addOsUser: addOsUser,
                  switchOsUser: switchOsUser, removeOsUser: removeOsUser, mayAdmin: mayAdmin,
-                 OS_SETTINGS_KEY: KEY, OS_USERS_KEY: USERS, EXTERNAL_KINDS: KINDS };
+                 OS_SETTINGS_KEY: KEY, OS_USERS_KEY: USERS, EXTERNAL_KINDS: KINDS, EXTERNAL_DEFAULTS: EXTERNAL_DEFAULTS,
+                 OS_SETTINGS_VERSION: VERSION };

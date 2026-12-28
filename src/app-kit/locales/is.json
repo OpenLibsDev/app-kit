@@ -52,7 +52,7 @@
  "osHint": "Notandasniðið þitt og heimildir úr OpenLibs OS, fyrir öll forrit þessa vefs í þessum vafra.",
  "osExtTitle": "Kveikja á ytri aðgangi?",
  "osExtText": "Þessar stillingar leyfa skrám að fara úr vafranum á þessa vegu:",
- "osExtNote": "Kveiktu aðeins á honum í þínu eigin tæki. Án hans geyma öll forrit skrárnar þínar í vafranum.",
+ "osExtNote": "Á þessu tæki er slökkt á honum núna. Án hans geyma forritin skrárnar þínar í vafranum.",
  "osExtOn": "Kveikja",
  "osExtOff": "Hlaða án ytri aðgangs",
  "osExt.device": "Senda skrár í önnur forrit tækisins (deilivalmynd kerfisins: tölvupóstur, spjallforrit, skýjageymslur)",

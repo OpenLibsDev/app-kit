@@ -52,7 +52,7 @@
  "osHint": "Votre profil et vos autorisations issus d’OpenLibs OS, pour toutes les applications de ce site dans ce navigateur.",
  "osExtTitle": "Activer l’accès externe ?",
  "osExtText": "Ces réglages permettent aux fichiers de quitter le navigateur de ces façons :",
- "osExtNote": "Activez-le uniquement sur votre propre appareil. Sans lui, toutes les applications gardent vos fichiers dans le navigateur.",
+ "osExtNote": "Il est désactivé en ce moment sur cet appareil. Sans lui, les applications gardent vos fichiers dans le navigateur.",
  "osExtOn": "Activer",
  "osExtOff": "Charger sans accès externe",
  "osExt.device": "Envoyer des fichiers à d’autres applications de l’appareil (le menu de partage du système : e-mail, messageries, stockages en ligne)",

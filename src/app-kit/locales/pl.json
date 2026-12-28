@@ -52,7 +52,7 @@
  "osHint": "Twój profil i uprawnienia z systemu OpenLibs OS — dla wszystkich aplikacji tego serwisu w tej przeglądarce.",
  "osExtTitle": "Włączyć dostęp zewnętrzny?",
  "osExtText": "Te ustawienia pozwalają plikom opuszczać przeglądarkę w następujący sposób:",
- "osExtNote": "Włączaj go tylko na własnym urządzeniu. Bez niego wszystkie aplikacje trzymają twoje pliki w przeglądarce.",
+ "osExtNote": "Na tym urządzeniu jest teraz wyłączony. Bez niego aplikacje trzymają twoje pliki w przeglądarce.",
  "osExtOn": "Włącz",
  "osExtOff": "Wczytaj bez dostępu zewnętrznego",
  "osExt.device": "Wysyłanie plików do innych aplikacji urządzenia (systemowe menu udostępniania: poczta, komunikatory, dyski w chmurze)",

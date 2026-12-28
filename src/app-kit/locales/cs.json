@@ -52,7 +52,7 @@
  "osHint": "Váš profil a oprávnění ze systému OpenLibs OS – pro všechny aplikace tohoto webu v tomto prohlížeči.",
  "osExtTitle": "Zapnout vnější přístup?",
  "osExtText": "Tato nastavení umožňují souborům opustit prohlížeč těmito způsoby:",
- "osExtNote": "Zapínejte ho jen na vlastním zařízení. Bez něj všechny aplikace uchovávají vaše soubory v prohlížeči.",
+ "osExtNote": "Na tomto zařízení je teď vypnutý. Bez něj aplikace uchovávají vaše soubory v prohlížeči.",
  "osExtOn": "Zapnout",
  "osExtOff": "Načíst bez vnějšího přístupu",
  "osExt.device": "Odesílání souborů do jiných aplikací zařízení (systémová nabídka sdílení: e-mail, komunikátory, cloudová úložiště)",

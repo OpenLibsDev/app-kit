@@ -52,7 +52,7 @@
  "osHint": "El teu perfil i els teus permisos d’OpenLibs OS, per a totes les aplicacions d’aquest lloc en aquest navegador.",
  "osExtTitle": "Vols activar l’accés extern?",
  "osExtText": "Aquesta configuració permet que els fitxers surtin del navegador d’aquestes maneres:",
- "osExtNote": "Activa-ho només al teu dispositiu. Sense això, totes les aplicacions guarden els teus fitxers al navegador.",
+ "osExtNote": "Ara està desactivat en aquest dispositiu. Sense això, les aplicacions guarden els teus fitxers al navegador.",
  "osExtOn": "Activa",
  "osExtOff": "Carrega sense accés extern",
  "osExt.device": "Enviar fitxers a altres aplicacions del dispositiu (el menú Comparteix del sistema: correu, missatgeria, núvols)",

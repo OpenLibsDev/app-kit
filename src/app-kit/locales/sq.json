@@ -52,7 +52,7 @@
  "osHint": "Profili dhe lejet tuaja nga OpenLibs OS, për të gjitha aplikacionet e këtij sajti në këtë shfletues.",
  "osExtTitle": "Të aktivizohet qasja e jashtme?",
  "osExtText": "Këto cilësime lejojnë që skedarët të dalin nga shfletuesi në këto mënyra:",
- "osExtNote": "Aktivizojeni vetëm në pajisjen tuaj. Pa të, të gjitha aplikacionet i mbajnë skedarët tuaj në shfletues.",
+ "osExtNote": "Në këtë pajisje tani është e fikur. Pa të, aplikacionet i mbajnë skedarët tuaj në shfletues.",
  "osExtOn": "Aktivizo",
  "osExtOff": "Ngarko pa qasje të jashtme",
  "osExt.device": "Dërgimi i skedarëve te aplikacione të tjera të pajisjes (menyja e ndarjes e sistemit: email, mesazhe, re)",
