@@ -421,6 +421,54 @@ function wireToolbar() {
     if (typeof MutationObserver === "function") new MutationObserver(fade).observe(bar, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden"] });
     fade();
 }
+/* A row of joined choices across the width (.btn-group.w-100) whose words do not fit on one line, even with the smaller
+   buttons of layout.css (a phone with the browser's bar at its side, a language with long words: "Persegi / Membulat /
+   Lingkaran" in 162 points), shows its choices one under another, still joined (layout.css: .ol-stack). It is measured
+   again when its width changes and when its words do (another language); a row that comes later (a block an app mounts
+   itself: the font picker of shared/text-font.js) is watched too. */
+function wireStacks() {
+    const root = document.querySelector("[data-ol-app]") || document.body;
+    if (root.olStacks || typeof ResizeObserver !== "function") return;
+    root.olStacks = true;
+    const SEL = ".btn-group.w-100", widths = new WeakMap(), seen = new WeakSet();
+    const fit = function (g) {
+        g.classList.remove("ol-stack");
+        if (g.scrollWidth > g.clientWidth + 1) g.classList.add("ol-stack");
+    };
+    const sizes = new ResizeObserver(function (list) {
+        list.forEach(function (e) {
+            const w = Math.round(e.contentRect.width);
+            if (widths.get(e.target) === w) return;   // only its height changed (it was stacked or unstacked)
+            widths.set(e.target, w);
+            fit(e.target);
+        });
+    });
+    const words = typeof MutationObserver === "function" ? new MutationObserver(function (list) {
+        const done = new Set();
+        list.forEach(function (m) {
+            const el = m.target.nodeType === 1 ? m.target : m.target.parentElement, g = el && el.closest(SEL);
+            if (g && !done.has(g)) { done.add(g); fit(g); }
+        });
+    }) : null;
+    const watch = function (g) {
+        if (seen.has(g)) return;
+        seen.add(g);
+        sizes.observe(g);
+        if (words) words.observe(g, { subtree: true, childList: true, characterData: true });
+    };
+    root.querySelectorAll(SEL).forEach(watch);
+    if (typeof MutationObserver === "function") new MutationObserver(function (list) {
+        list.forEach(function (m) {
+            m.addedNodes.forEach(function (n) {
+                if (n.nodeType !== 1 || n instanceof SVGElement) return;   // the drawings of the editors hold no buttons
+                if (n.matches(SEL)) watch(n);
+                n.querySelectorAll(SEL).forEach(watch);
+            });
+        });
+    }).observe(root, { subtree: true, childList: true });
+    // the icons' font makes the buttons wider
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { root.querySelectorAll(SEL).forEach(fit); });
+}
 /* the result card stays in view while the settings scroll, when it fits the screen (the same in every app) */
 function keepResultInView() {
     const card = document.getElementById("olResult");
@@ -775,6 +823,7 @@ export async function createApp(opts) {
     if ($("footVersion")) $("footVersion").textContent = o.version;
     keepResultInView();
     wireToolbar();
+    wireStacks();
     wireJump(t);
     document.addEventListener("app:lang", function (e) { setLang(e.detail.code); });
 

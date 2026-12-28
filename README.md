@@ -7,6 +7,7 @@
 Every app on [openlibs.dev](https://openlibs.dev) is its library plus an interface built on App-Kit: the app writes only its own part, App-Kit gives the rest the same in every app —
 
 - the frame: a title bar, a toolbar that is one line (it scrolls sideways on a phone), the "Settings" and "Result" cards, the windows, a button that jumps between the settings and the result;
+- narrow screens: nothing goes past the side; a row of joined choices (`.btn-group.w-100`) whose words do not fit on one line shows its choices one under another;
 - texts in 29 languages (`data-i18n` keys in the markup), `<html lang dir>` and right-to-left pages, a change of language without a reload;
 - undo and redo of the app's state (Ctrl+Z / Ctrl+Y), the project file (save and open), an autosave in the browser and "Restore";
 - the Journal (what happened, with a copy and a filter), the Instructions window, the heading and lead of the app;

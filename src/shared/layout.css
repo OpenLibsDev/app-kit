@@ -89,6 +89,12 @@ body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a Germ
 /* on a phone or in a narrow window of the OS such a word is first hyphenated, where the browser knows the language
    ("Перену-меровать", "Geschwin-digkeit"): it breaks without a hyphen only where it does not */
 @media (max-width: 575.98px) { .btn { -webkit-hyphens: auto; hyphens: auto; } }
+/* the same for the words of a switch or a check box ("Benachrichtigungen vorlesen" in 122 points): Bootstrap makes every
+   label a box as wide as its longest word (display: inline-block); as plain text the word breaks inside the line, and only
+   a long word is hyphenated (16 letters and more, 6 on each side), as the headings are */
+@media (max-width: 575.98px) {
+  .form-check-label { display: inline; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 16 6 6; -webkit-hyphenate-limit-before: 6; -webkit-hyphenate-limit-after: 6; }
+}
 .btn.flex-column > * { max-width: 100%; }
 /* A row of joined choices across the whole width (.btn-group.w-100): when the row itself is narrow (a phone, a window of the
    OS, a side column), less padding, and a choice with a picture shows the picture over its words, so that every choice fits */
@@ -98,6 +104,13 @@ body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a Germ
   .btn-group.w-100 > .btn.d-inline-flex { flex-direction: column; }
 }
 @container (max-width: 15rem) { .btn-group.w-100 > .btn { --bs-btn-padding-x: .25rem; --bs-btn-font-size: .875rem; } }
+/* such a row whose words do not fit on one line even so (app-kit.js wireStacks: "Persegi / Membulat / Lingkaran" on a screen
+   of 220 points) shows its choices one under another, still joined, as .btn-group-vertical does */
+.btn-group.w-100.ol-stack { flex-direction: column; }
+.btn-group.w-100.ol-stack > .btn { width: 100%; margin-left: 0 !important; border-radius: 0 !important; }
+.btn-group.w-100.ol-stack > .btn ~ .btn { margin-top: calc(-1 * var(--bs-border-width)); }
+.btn-group.w-100.ol-stack > .btn:first-of-type { border-top-left-radius: var(--bs-btn-border-radius) !important; border-top-right-radius: var(--bs-btn-border-radius) !important; }
+.btn-group.w-100.ol-stack > .btn:last-of-type { border-bottom-left-radius: var(--bs-btn-border-radius) !important; border-bottom-right-radius: var(--bs-btn-border-radius) !important; }
 /* Nothing makes a page wider than its screen or window: a grid column is never wider than its grid (a long name in a list,
    a microphone with a long name, would widen the whole card), and a list or a field is never wider than its place
    (a long choice is cut short inside the list; the open list shows it whole) */
@@ -173,6 +186,10 @@ body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a Germ
 /* a long app name in the app's top bar ends with "…" on a narrow phone instead of pushing the page sideways */
 .navbar-brand:has(> #appName) { min-width: 0; max-width: 100%; }
 #appName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the app's name over its page (#h1, next to its version): a name of one long word (Rafmagnsteikningaritill) breaks in
+   its line, on a phone hyphenated where the browser knows the language, instead of pushing the page sideways */
+#h1 { min-width: 0; }
+@media (max-width: 575.98px) { #h1 { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 16 6 6; } }
 
 /* a very narrow screen (a narrow OS window, 262 points; a phone with the browser's bar at its side, 220): a half-width column that holds
    words (a switch's label: "Am Raster ausrichten") takes the whole width */
