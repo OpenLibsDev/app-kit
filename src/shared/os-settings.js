@@ -22,7 +22,9 @@
  *                         loaded in any app); removeOsSettings() forgets them (every app works as without them)
  * A settings file (the OS saves it): { "openlibs": "os-settings", "version": 1, "profile": {…}, "admin": false,
  *   "external": { "device": false, "cloud": false, "url": false, "api": false }, "appearance": {…}, "files": {…},
- *   "layout": {…} } (only the OS reads appearance, files and layout).
+ *   "layout": {…}, "voice": { "voices": { "<language>": "<voice id>" }, "rate": 1, "local": false, "notes": false } }
+ *   (only the OS reads appearance, files and layout; the voice is also how the blog reads an article aloud:
+ *   assets/site/listen.js takes the voice chosen for the page's language, the speed and "only this device's voices").
  *
  * The users of the OS (several people in one browser, each with their own settings, desktop and files):
  *   osUsers()          -> { current: id, users: [{ id, created, current, settings }] } (one user, "main", until the
