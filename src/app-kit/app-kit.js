@@ -59,6 +59,7 @@ import { osSettings, readOsSettings, externalOn, externalAllowed, saveOsSettings
 import { saveFile } from "@openlibsdev/image-forge";   // the one place of the site that saves files
 import { appLink, appIcon } from "../shared/places.js";   // where the other apps and their icons are
 import { loadBlocks, pageBlocks, render, block, fill, refill, state } from "../shared/tpl.js";   // the templates: app-kit_tpl.html + the app's x_tpl.html
+import { oneLine } from "../shared/one-line.js";   // a row on one line that moves sideways: the toolbar, the journal's filters
 
 const RTL = ["ar", "he", "fa", "ur"];
 const FEATURES = { undo: true, project: true, journal: true, help: true, autosave: true, shortcuts: true, texts: true, intro: true };
@@ -393,33 +394,11 @@ async function mountApp(opts) {
     else (place || document.body).append(frag);
     return root;
 }
-/* The toolbar is one line (.ol-tb): where it is wider than the screen it scrolls sideways with a finger or a trackpad, and
-   with the mouse wheel too (until its end, then the page scrolls on); its edges fade where buttons are hidden. On a
-   right-to-left page it starts at the right (scrollLeft runs from 0 to minus the hidden width). */
-function wireToolbar() {
-    const bar = document.querySelector(".ol-tb");
-    if (!bar || bar.olTb) return;
-    bar.olTb = true;
-    const hidden = function () { return bar.scrollWidth - bar.clientWidth; };
-    const fade = function () {
-        const max = hidden(), x = Math.abs(bar.scrollLeft);
-        bar.classList.toggle("ol-tb-more-start", max > 1 && x > 1);
-        bar.classList.toggle("ol-tb-more-end", max > 1 && x < max - 1);
-    };
-    bar.addEventListener("scroll", fade, { passive: true });
-    bar.addEventListener("wheel", function (e) {
-        const max = hidden(), x = Math.abs(bar.scrollLeft), d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-        if (max <= 1 || e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;   // a sideways swipe scrolls by itself
-        if ((d < 0 && x <= 1) || (d > 0 && x >= max - 1)) return;                          // at its end the page scrolls on
-        e.preventDefault();
-        bar.scrollLeft += getComputedStyle(bar).direction === "rtl" ? -d : d;
-    }, { passive: false });
-    // the buttons change (labels from 992 px, buttons an app hides or adds, a language with longer words)
-    if (typeof ResizeObserver === "function") new ResizeObserver(fade).observe(bar);
-    else window.addEventListener("resize", fade);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fade);   // the icons' font makes the buttons wider
-    if (typeof MutationObserver === "function") new MutationObserver(fade).observe(bar, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "hidden"] });
-    fade();
+/* The toolbar (.ol-tb) and the filters of the journal (.ol-line) are one line each (shared/one-line.js): where one is wider
+   than the screen it moves sideways with a finger, a trackpad or the mouse wheel, and its edge fades where buttons are
+   hidden. */
+function wireLines() {
+    document.querySelectorAll(".ol-tb, .ol-line").forEach(function (el) { oneLine(el); });
 }
 /* A row of joined choices across the width (.btn-group.w-100) whose words do not fit on one line, even with the smaller
    buttons of layout.css (a phone with the browser's bar at its side, a language with long words: "Persegi / Membulat /
@@ -826,7 +805,7 @@ export async function createApp(opts) {
     applyText();
     if ($("footVersion")) $("footVersion").textContent = o.version;
     keepResultInView();
-    wireToolbar();
+    wireLines();
     wireStacks();
     wireJump(t);
     document.addEventListener("app:lang", function (e) { setLang(e.detail.code); });

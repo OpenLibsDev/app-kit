@@ -69,19 +69,31 @@ input[type="color"]:not([data-pickr]) { visibility: hidden; }
 .pcr-app { position: fixed; visibility: hidden; }
 .pcr-app.visible { visibility: visible; }
 
-/* The toolbar (App-Kit's frame): one line. Where it is wider than the screen it scrolls sideways (a finger, a trackpad, the
-   mouse wheel: app-kit.js wireToolbar), without a scrollbar, and its edge fades where buttons are hidden (.ol-tb-more-start
-   / -end); the padding keeps the buttons' focus ring inside the scrolled box. */
-.ol-tb { position: relative; /* the labels hidden below 992 px (absolute) stay inside it */ flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: .25rem; margin: -.25rem;
-         scrollbar-width: none; overscroll-behavior-x: contain; --ol-tb-fade: 2rem; }
-.ol-tb::-webkit-scrollbar { display: none; }
-.ol-tb > *, .ol-tb > .ol-slot > * { flex-shrink: 0; }
-.ol-tb.ol-tb-more-end { -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--ol-tb-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--ol-tb-fade)); }
-.ol-tb.ol-tb-more-start { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade)); }
-[dir="rtl"] .ol-tb.ol-tb-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade)); }
-[dir="rtl"] .ol-tb.ol-tb-more-start { -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--ol-tb-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--ol-tb-fade)); }
-.ol-tb.ol-tb-more-start.ol-tb-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade), #000 calc(100% - var(--ol-tb-fade)), transparent);
-                                         mask-image: linear-gradient(to right, transparent, #000 var(--ol-tb-fade), #000 calc(100% - var(--ol-tb-fade)), transparent); }
+/* One line: the toolbar (App-Kit's frame, .ol-tb), the filters of the journal, the breadcrumbs of the site's pages and the
+   path of a folder in OpenLibs OS (.ol-line). Where it is wider than its place it moves sideways (a finger, a trackpad, the
+   mouse wheel: shared/one-line.js), without a scrollbar, and its edge fades where something is hidden (.ol-more-start /
+   -end); the padding keeps the focus ring of its buttons and links inside the moved box. */
+.ol-tb, .ol-line { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: .25rem; margin: -.25rem;
+                   scrollbar-width: none; overscroll-behavior-x: contain; --ol-fade: 2rem; }
+.ol-tb::-webkit-scrollbar, .ol-line::-webkit-scrollbar { display: none; }
+.ol-tb { position: relative; /* the labels hidden below 992 px (absolute) stay inside it */ flex: 1 1 auto; min-width: 0; }
+.ol-line { display: flex; }
+.ol-tb > *, .ol-tb > .ol-slot > *, .ol-line > * { flex-shrink: 0; }
+.ol-line > * { white-space: nowrap; }
+/* a breadcrumb keeps its room below */
+.breadcrumb.ol-line { margin-bottom: calc(var(--bs-breadcrumb-margin-bottom, 1rem) - .25rem); }
+.breadcrumb.ol-line.mb-0 { margin-bottom: -.25rem !important; }
+.ol-more-end { -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--ol-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--ol-fade)); }
+.ol-more-start { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ol-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--ol-fade)); }
+[dir="rtl"] .ol-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ol-fade)); mask-image: linear-gradient(to right, transparent, #000 var(--ol-fade)); }
+[dir="rtl"] .ol-more-start { -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--ol-fade)); mask-image: linear-gradient(to left, transparent, #000 var(--ol-fade)); }
+.ol-more-start.ol-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ol-fade), #000 calc(100% - var(--ol-fade)), transparent);
+                             mask-image: linear-gradient(to right, transparent, #000 var(--ol-fade), #000 calc(100% - var(--ol-fade)), transparent); }
+/* Bootstrap is the LTR build: on a right-to-left page the "/" between the breadcrumbs (the site's pages, a folder's path in
+   the OS) stands on the right of each, and a list (the journal's lines) loses the browser's indent at its right */
+html[dir="rtl"] .breadcrumb-item + .breadcrumb-item { padding-left: 0; padding-right: var(--bs-breadcrumb-item-padding-x); }
+html[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before { float: right; padding-right: 0; padding-left: var(--bs-breadcrumb-item-padding-x); }
+html[dir="rtl"] .list-group { padding-right: 0; }
 
 /* Nothing sticks out of a button: a word longer than its button (a narrow window of the OS, large text) breaks inside it.
    break-word changes no button's width; in a button of an icon over its text the text is no wider than the button. */

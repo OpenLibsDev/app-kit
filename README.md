@@ -112,7 +112,7 @@ The texts (`locales/en.json`, and one file for each other language): `{ "textLab
 
 ## The shared pieces
 
-In `src/shared/`, imported as `@openlibsdev/app-kit/shared/<file>`: `autosave.js`, `color-picker.js`, `help-modal.js`, `intro.js`, `os-link.js`, `os-settings.js`, `places.js`, `read-aloud.js`, `share.js`, `text-font.js`, `tpl.js`. `layout.css` holds the styles every app has (App-Kit links it when the page does not).
+In `src/shared/`, imported as `@openlibsdev/app-kit/shared/<file>`: `autosave.js`, `color-picker.js`, `help-modal.js`, `intro.js`, `one-line.js`, `os-link.js`, `os-settings.js`, `places.js`, `read-aloud.js`, `share.js`, `text-font.js`, `tpl.js`. `layout.css` holds the styles every app has (App-Kit links it when the page does not).
 
 `shared/places.js` says where the other apps are: on openlibs.dev their pages; elsewhere the links lead to openlibs.dev, unless you give your own addresses:
 
