@@ -61,5 +61,13 @@
  "osExt.api": "Externe Dienste (APIs) nutzen",
  "osBad": "Diese Datei enthält keine OpenLibs-OS-Einstellungen: {name}",
  "osLoaded": "OS-Einstellungen geladen: {name}",
- "osRemoved": "OS-Einstellungen aus diesem Browser entfernt"
+ "osRemoved": "OS-Einstellungen aus diesem Browser entfernt",
+ "readAloud": "Vorlesen",
+ "readStop": "Vorlesen beenden",
+ "readNoVoice": "Keine Stimme dieses Geräts liest diese Sprache: {name}. Fügen Sie in den Einstellungen des Geräts eine Stimme hinzu.",
+ "readNoLocal": "Diese Sprache liest nur eine Stimme über das Internet: {name}. Um sie zu hören, schalten Sie „Nur die Stimmen dieses Geräts“ aus (Einstellungen → Stimme).",
+ "readNetwork": "Die Stimme hat ihren Sprachdienst nicht erreicht: Prüfen Sie die Internetverbindung.",
+ "readAllowed": "Der Browser hat das Vorlesen nicht erlaubt: Drücken Sie noch einmal „Vorlesen“.",
+ "readBusy": "Der Ton wird gerade von einer anderen App benutzt: Versuchen Sie es gleich noch einmal.",
+ "readError": "Das Vorlesen wurde wegen eines Fehlers beendet. Versuchen Sie es noch einmal."
 }

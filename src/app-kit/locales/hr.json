@@ -61,5 +61,13 @@
  "osExt.api": "Korištenje vanjskih usluga (API)",
  "osBad": "Ova datoteka ne sadrži postavke OpenLibs OS-a: {name}",
  "osLoaded": "Postavke OS-a učitane: {name}",
- "osRemoved": "Postavke OS-a uklonjene iz ovog preglednika"
+ "osRemoved": "Postavke OS-a uklonjene iz ovog preglednika",
+ "readAloud": "Pročitaj naglas",
+ "readStop": "Zaustavi čitanje",
+ "readNoVoice": "Nijedan glas ovog uređaja ne čita ovaj jezik: {name}. Dodajte glas u postavkama uređaja.",
+ "readNoLocal": "Ovaj jezik čita samo glas preko interneta: {name}. Da biste ga čuli, isključite „Samo glasovi ovog uređaja” (Postavke → Glas).",
+ "readNetwork": "Glas se nije mogao povezati sa svojom govornom uslugom: provjerite internetsku vezu.",
+ "readAllowed": "Preglednik nije dopustio čitanje naglas: pritisnite „Pročitaj naglas” još jednom.",
+ "readBusy": "Zvuk koristi druga aplikacija: pokušajte ponovno za trenutak.",
+ "readError": "Čitanje se zaustavilo zbog pogreške. Pokušajte ponovno."
 }

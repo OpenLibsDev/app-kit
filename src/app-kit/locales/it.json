@@ -61,5 +61,13 @@
  "osExt.api": "Usare servizi esterni (API)",
  "osBad": "Questo file non contiene impostazioni di OpenLibs OS: {name}",
  "osLoaded": "Impostazioni dell’OS caricate: {name}",
- "osRemoved": "Impostazioni dell’OS rimosse da questo browser"
+ "osRemoved": "Impostazioni dell’OS rimosse da questo browser",
+ "readAloud": "Leggi ad alta voce",
+ "readStop": "Interrompi la lettura",
+ "readNoVoice": "Nessuna voce di questo dispositivo legge questa lingua: {name}. Aggiungi una voce nelle impostazioni del dispositivo.",
+ "readNoLocal": "Solo una voce via Internet legge questa lingua: {name}. Per ascoltarla, disattiva «Solo le voci di questo dispositivo» (Impostazioni → Voce).",
+ "readNetwork": "La voce non è riuscita a raggiungere il suo servizio vocale: controlla la connessione a Internet.",
+ "readAllowed": "Il browser non ha permesso la lettura ad alta voce: premi di nuovo «Leggi ad alta voce».",
+ "readBusy": "L’audio è occupato da un’altra app: riprova tra un momento.",
+ "readError": "La lettura si è interrotta per un errore. Riprova."
 }

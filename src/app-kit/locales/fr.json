@@ -61,5 +61,13 @@
  "osExt.api": "Utiliser des services externes (API)",
  "osBad": "Ce fichier ne contient pas de réglages d’OpenLibs OS : {name}",
  "osLoaded": "Réglages de l’OS chargés : {name}",
- "osRemoved": "Réglages de l’OS retirés de ce navigateur"
+ "osRemoved": "Réglages de l’OS retirés de ce navigateur",
+ "readAloud": "Lire à voix haute",
+ "readStop": "Arrêter la lecture",
+ "readNoVoice": "Aucune voix de cet appareil ne lit cette langue : {name}. Ajoutez une voix dans les réglages de l’appareil.",
+ "readNoLocal": "Seule une voix par Internet lit cette langue : {name}. Pour l’écouter, désactivez « Seulement les voix de cet appareil » (Réglages → Voix).",
+ "readNetwork": "La voix n’a pas pu joindre son service vocal : vérifiez la connexion Internet.",
+ "readAllowed": "Le navigateur n’a pas permis la lecture à voix haute : appuyez encore une fois sur « Lire à voix haute ».",
+ "readBusy": "Le son est occupé par une autre application : réessayez dans un instant.",
+ "readError": "La lecture s’est arrêtée à cause d’une erreur. Réessayez."
 }

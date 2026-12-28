@@ -10,6 +10,7 @@ Every app on [openlibs.dev](https://openlibs.dev) is its library plus an interfa
 - texts in 29 languages (`data-i18n` keys in the markup), `<html lang dir>` and right-to-left pages, a change of language without a reload;
 - undo and redo of the app's state (Ctrl+Z / Ctrl+Y), the project file (save and open), an autosave in the browser and "Restore";
 - the Journal (what happened, with a copy and a filter), the Instructions window, the heading and lead of the app;
+- "Read aloud" with the browser's voices: the Instructions window reads itself, and `app.readAloud(button, { blocks })` reads what the app shows (it loads [Text-To-Speech](https://openlibs.dev/en/lib/text-to-speech/) by its name only then);
 - "Open in another app": a saved picture, PDF, sound or video goes on to another OpenLibs app;
 - the light and the dark theme of Bootstrap 5.3.
 
@@ -43,6 +44,9 @@ The page:
       "@openlibsdev/image-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge.js",
       "@openlibsdev/image-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/src/image-forge_ui.js",
       "@openlibsdev/image-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/image-forge@1.1.0/",
+      "@openlibsdev/text-to-speech": "https://cdn.jsdelivr.net/npm/@openlibsdev/text-to-speech@1.0.0/src/text-to-speech.js",
+      "@openlibsdev/text-to-speech/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/text-to-speech@1.0.0/src/text-to-speech_ui.js",
+      "@openlibsdev/text-to-speech/": "https://cdn.jsdelivr.net/npm/@openlibsdev/text-to-speech@1.0.0/",
       "@openlibsdev/font-forge": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge.js",
       "@openlibsdev/font-forge/ui": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/src/font-forge_ui.js",
       "@openlibsdev/font-forge/": "https://cdn.jsdelivr.net/npm/@openlibsdev/font-forge@1.1.0/",
@@ -107,7 +111,7 @@ The texts (`locales/en.json`, and one file for each other language): `{ "textLab
 
 ## The shared pieces
 
-In `src/shared/`, imported as `@openlibsdev/app-kit/shared/<file>`: `autosave.js`, `color-picker.js`, `help-modal.js`, `intro.js`, `os-link.js`, `os-settings.js`, `places.js`, `share.js`, `text-font.js`, `tpl.js`. `layout.css` holds the styles every app has (App-Kit links it when the page does not).
+In `src/shared/`, imported as `@openlibsdev/app-kit/shared/<file>`: `autosave.js`, `color-picker.js`, `help-modal.js`, `intro.js`, `os-link.js`, `os-settings.js`, `places.js`, `read-aloud.js`, `share.js`, `text-font.js`, `tpl.js`. `layout.css` holds the styles every app has (App-Kit links it when the page does not).
 
 `shared/places.js` says where the other apps are: on openlibs.dev their pages; elsewhere the links lead to openlibs.dev, unless you give your own addresses:
 

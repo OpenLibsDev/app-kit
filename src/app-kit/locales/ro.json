@@ -61,5 +61,13 @@
  "osExt.api": "Folosirea serviciilor externe (API)",
  "osBad": "Acest fișier nu conține setări OpenLibs OS: {name}",
  "osLoaded": "Setările SO au fost încărcate: {name}",
- "osRemoved": "Setările SO au fost eliminate din acest browser"
+ "osRemoved": "Setările SO au fost eliminate din acest browser",
+ "readAloud": "Citește cu voce tare",
+ "readStop": "Oprește citirea",
+ "readNoVoice": "Nicio voce a acestui dispozitiv nu citește această limbă: {name}. Adăugați o voce în setările dispozitivului.",
+ "readNoLocal": "Această limbă o citește doar o voce prin internet: {name}. Ca s-o ascultați, dezactivați „Doar vocile acestui dispozitiv” (Setări → Voce).",
+ "readNetwork": "Vocea nu s-a putut conecta la serviciul ei de vorbire: verificați conexiunea la internet.",
+ "readAllowed": "Browserul nu a permis citirea cu voce tare: apăsați încă o dată „Citește cu voce tare”.",
+ "readBusy": "Sunetul este folosit de altă aplicație: încercați din nou peste câteva clipe.",
+ "readError": "Citirea s-a oprit din cauza unei erori. Încercați din nou."
 }

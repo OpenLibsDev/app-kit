@@ -61,5 +61,13 @@
  "osExt.api": "Menggunakan layanan eksternal (API)",
  "osBad": "File ini bukan setelan OpenLibs OS: {name}",
  "osLoaded": "Setelan OS dimuat: {name}",
- "osRemoved": "Setelan OS dihapus dari peramban ini"
+ "osRemoved": "Setelan OS dihapus dari peramban ini",
+ "readAloud": "Bacakan",
+ "readStop": "Hentikan pembacaan",
+ "readNoVoice": "Tidak ada suara di perangkat ini yang membaca bahasa ini: {name}. Tambahkan suara di setelan perangkat.",
+ "readNoLocal": "Bahasa ini hanya dibaca oleh suara lewat internet: {name}. Untuk mendengarkannya, matikan “Hanya suara di perangkat ini” (Setelan → Suara).",
+ "readNetwork": "Suara tidak dapat terhubung ke layanan ucapannya: periksa koneksi internet.",
+ "readAllowed": "Browser tidak mengizinkan membacakan teks: tekan “Bacakan” sekali lagi.",
+ "readBusy": "Suara sedang dipakai aplikasi lain: coba lagi sebentar lagi.",
+ "readError": "Pembacaan berhenti karena kesalahan. Coba lagi."
 }

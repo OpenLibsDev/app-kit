@@ -61,5 +61,13 @@
  "osExt.api": "Korzystanie z usług zewnętrznych (API)",
  "osBad": "Ten plik nie zawiera ustawień OpenLibs OS: {name}",
  "osLoaded": "Wczytano ustawienia systemu: {name}",
- "osRemoved": "Usunięto ustawienia systemu z tej przeglądarki"
+ "osRemoved": "Usunięto ustawienia systemu z tej przeglądarki",
+ "readAloud": "Czytaj na głos",
+ "readStop": "Zatrzymaj czytanie",
+ "readNoVoice": "Żaden głos tego urządzenia nie czyta tego języka: {name}. Dodaj głos w ustawieniach urządzenia.",
+ "readNoLocal": "Ten język czyta tylko głos przez internet: {name}. Aby go posłuchać, wyłącz „Tylko głosy tego urządzenia” (Ustawienia → Głos).",
+ "readNetwork": "Głos nie mógł połączyć się ze swoją usługą mowy: sprawdź połączenie z internetem.",
+ "readAllowed": "Przeglądarka nie pozwoliła czytać na głos: naciśnij „Czytaj na głos” jeszcze raz.",
+ "readBusy": "Dźwięk jest zajęty przez inną aplikację: spróbuj ponownie za chwilę.",
+ "readError": "Czytanie zatrzymało się z powodu błędu. Spróbuj ponownie."
 }

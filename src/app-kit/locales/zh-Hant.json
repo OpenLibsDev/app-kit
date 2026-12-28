@@ -61,5 +61,13 @@
  "osExt.api": "使用外部服務（API）",
  "osBad": "此檔案不是 OpenLibs OS 設定：{name}",
  "osLoaded": "已載入 OS 設定：{name}",
- "osRemoved": "已從此瀏覽器移除 OS 設定"
+ "osRemoved": "已從此瀏覽器移除 OS 設定",
+ "readAloud": "朗讀",
+ "readStop": "停止朗讀",
+ "readNoVoice": "本裝置沒有能朗讀這種語言的語音：{name}。請在裝置設定中新增語音。",
+ "readNoLocal": "只有連網語音能朗讀這種語言：{name}。要收聽，請關閉「僅使用本裝置的語音」（設定 → 語音）。",
+ "readNetwork": "語音無法連線到其語音服務：請檢查網路連線。",
+ "readAllowed": "瀏覽器不允許朗讀：請再按一次「朗讀」。",
+ "readBusy": "聲音正被其他應用程式使用：請稍後再試。",
+ "readError": "朗讀因發生錯誤而停止。請再試一次。"
 }

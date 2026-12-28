@@ -61,5 +61,13 @@
  "osExt.api": "Používání vnějších služeb (API)",
  "osBad": "Tento soubor neobsahuje nastavení OpenLibs OS: {name}",
  "osLoaded": "Nastavení OS načtena: {name}",
- "osRemoved": "Nastavení OS odebrána z tohoto prohlížeče"
+ "osRemoved": "Nastavení OS odebrána z tohoto prohlížeče",
+ "readAloud": "Přečíst nahlas",
+ "readStop": "Zastavit čtení",
+ "readNoVoice": "Žádný hlas tohoto zařízení tento jazyk nečte: {name}. Přidejte hlas v nastavení zařízení.",
+ "readNoLocal": "Tento jazyk čte jen hlas přes internet: {name}. Chcete-li ho slyšet, vypněte „Jen hlasy tohoto zařízení“ (Nastavení → Hlas).",
+ "readNetwork": "Hlas se nemohl spojit se svou hlasovou službou: zkontrolujte připojení k internetu.",
+ "readAllowed": "Prohlížeč nedovolil číst nahlas: stiskněte „Přečíst nahlas“ ještě jednou.",
+ "readBusy": "Zvuk používá jiná aplikace: zkuste to za chvíli znovu.",
+ "readError": "Čtení se zastavilo kvůli chybě. Zkuste to znovu."
 }

@@ -61,5 +61,13 @@
  "osExt.api": "Use external services (APIs)",
  "osBad": "This file is not OpenLibs OS settings: {name}",
  "osLoaded": "OS settings loaded: {name}",
- "osRemoved": "OS settings removed from this browser"
+ "osRemoved": "OS settings removed from this browser",
+ "readAloud": "Read aloud",
+ "readStop": "Stop reading",
+ "readNoVoice": "No voice on this device reads this language: {name}. Add a voice in the settings of the device.",
+ "readNoLocal": "Only a voice via the internet reads this language: {name}. To hear it, turn off “Only the voices of this device” (Settings → Voice).",
+ "readNetwork": "The voice could not reach its speech service: check the internet connection.",
+ "readAllowed": "The browser did not allow reading aloud: press “Read aloud” once more.",
+ "readBusy": "The sound is busy with another app: try again in a moment.",
+ "readError": "Reading stopped because of an error. Try again."
 }

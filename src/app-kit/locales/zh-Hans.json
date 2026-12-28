@@ -61,5 +61,13 @@
  "osExt.api": "使用外部服务（API）",
  "osBad": "此文件不是 OpenLibs OS 设置：{name}",
  "osLoaded": "已载入 OS 设置：{name}",
- "osRemoved": "已从此浏览器移除 OS 设置"
+ "osRemoved": "已从此浏览器移除 OS 设置",
+ "readAloud": "朗读",
+ "readStop": "停止朗读",
+ "readNoVoice": "本设备没有能朗读这种语言的语音：{name}。请在设备设置中添加语音。",
+ "readNoLocal": "只有联网语音能朗读这种语言：{name}。要收听，请关闭“仅使用本设备的语音”（设置 → 语音）。",
+ "readNetwork": "语音无法连接到其语音服务：请检查网络连接。",
+ "readAllowed": "浏览器不允许朗读：请再按一次“朗读”。",
+ "readBusy": "声音正被其他应用占用：请稍后再试。",
+ "readError": "朗读因出错而停止。请重试。"
 }

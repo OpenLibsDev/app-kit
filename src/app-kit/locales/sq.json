@@ -61,5 +61,13 @@
  "osExt.api": "Përdorimi i shërbimeve të jashtme (API)",
  "osBad": "Ky skedar nuk përmban cilësime të OpenLibs OS: {name}",
  "osLoaded": "Cilësimet e SO-së u ngarkuan: {name}",
- "osRemoved": "Cilësimet e SO-së u hoqën nga ky shfletues"
+ "osRemoved": "Cilësimet e SO-së u hoqën nga ky shfletues",
+ "readAloud": "Lexo me zë",
+ "readStop": "Ndalo leximin",
+ "readNoVoice": "Asnjë zë i kësaj pajisjeje nuk e lexon këtë gjuhë: {name}. Shtoni një zë te cilësimet e pajisjes.",
+ "readNoLocal": "Këtë gjuhë e lexon vetëm një zë përmes internetit: {name}. Për ta dëgjuar, çaktivizoni «Vetëm zërat e kësaj pajisjeje» (Cilësimet → Zëri).",
+ "readNetwork": "Zëri nuk arriti të lidhej me shërbimin e tij të të folurit: kontrolloni lidhjen me internetin.",
+ "readAllowed": "Shfletuesi nuk lejoi leximin me zë: shtypni edhe një herë „Lexo me zë”.",
+ "readBusy": "Zëri po përdoret nga një aplikacion tjetër: provoni sërish pas pak.",
+ "readError": "Leximi u ndal për shkak të një gabimi. Provoni përsëri."
 }

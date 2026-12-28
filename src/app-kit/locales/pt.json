@@ -61,5 +61,13 @@
  "osExt.api": "Usar serviços externos (API)",
  "osBad": "Este ficheiro não contém definições do OpenLibs OS: {name}",
  "osLoaded": "Definições do SO carregadas: {name}",
- "osRemoved": "Definições do SO removidas deste navegador"
+ "osRemoved": "Definições do SO removidas deste navegador",
+ "readAloud": "Ler em voz alta",
+ "readStop": "Parar a leitura",
+ "readNoVoice": "Nenhuma voz deste dispositivo lê esta língua: {name}. Adicione uma voz nas definições do dispositivo.",
+ "readNoLocal": "Só uma voz pela Internet lê esta língua: {name}. Para a ouvir, desative «Só as vozes deste dispositivo» (Definições → Voz).",
+ "readNetwork": "A voz não conseguiu ligar-se ao seu serviço de voz: verifique a ligação à Internet.",
+ "readAllowed": "O navegador não permitiu ler em voz alta: prima «Ler em voz alta» outra vez.",
+ "readBusy": "O som está ocupado por outra aplicação: tente de novo daqui a pouco.",
+ "readError": "A leitura parou devido a um erro. Tente novamente."
 }

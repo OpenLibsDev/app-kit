@@ -2,7 +2,8 @@
  * App-Kit — what every app of the site has in common, as one ES module, so an app only writes its own part:
  *   - texts: its locales/<lang>.json, t(key, {params}), data-i18n / data-i18n-html / data-i18n-title / data-i18n-placeholder /
  *     data-i18n-label, <html lang dir>, the language of the site settings (app:lang) without a reload;
- *   - the heading and lead in 29 languages (locales/intro), the Instructions window (locales/help);
+ *   - the heading and lead in 29 languages (locales/intro), the Instructions window (locales/help) with "Read aloud";
+ *   - "Read aloud" for the app's own parts too: app.readAloud(button, { blocks, … }) (shared/read-aloud.js);
  *   - the Journal: the event log as data (Journal) and the Journal window (createJournal), log(level, text);
  *   - undo / redo of the app's state, with the toolbar buttons and Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z);
  *   - the project file: save (Export window) and open (Import window), autosave in the browser and "Restore";
@@ -32,6 +33,8 @@
  *   app.t("logSaved", { name });  app.log("ok", "Saved");  app.commit();   // after a change: one undo step
  *   app.piece("row")   // a copy of the template's <template data-block="row"> with its texts in the current language
  *   app.translate(el)  // the data-i18n* texts of a part of the page
+ *   app.canRead()      // whether the browser can speak; app.readAloud(button, { blocks: () => [{ text, el }], lang, from,
+ *                      //   onBlock, onEnd, message }) makes the button read them aloud (shared/read-aloud.js, App-Kit's texts)
  * Options also: ownKeys: ["KeyO"] (shortcut keys the app handles itself), work: { get, restore(saved) } (the autosave keeps more than the state, e.g. uploaded files), beforeUndo() (flush a change still waiting to become an undo step), keys: { undo, redo, nothingUndo,
  * nothingRedo, exported, imported, importError } (the app's own text keys for these journal lines).
  *
@@ -48,6 +51,7 @@
 import { Modal } from "bootstrap";   // the page's import map: the Bootstrap ES module
 import { wireIntro } from "../shared/intro.js";
 import { wireHelp } from "../shared/help-modal.js";
+import { canRead, readButton } from "../shared/read-aloud.js";      // "Read aloud": the device's voices (Text-To-Speech)
 import { createAutosave, wireRestore } from "../shared/autosave.js";
 import { wireShare, deliver, slotsFor } from "../shared/share.js";   // the apps pass saved files to each other ("Open in another app")
 import { inOs, linkToOs } from "../shared/os-link.js";               // the app in a window of the OS
@@ -754,10 +758,14 @@ export async function createApp(opts) {
         };
     }
 
+    /* ----- read aloud: a button reads parts of the page with the device's voices, in App-Kit's texts ----- */
+    function readAloud(button, ro) { return readButton(button, Object.assign({ t: t }, ro)); }
+
     /* ----- start ----- */
     if (o.base && F.intro) wireIntro(new URL("locales/intro/", base));   // intro: false — the app sets h1 / lead itself
     // the Instructions modal; helpName: the name its title uses when it differs from the library name
-    if (F.help && o.base) wireHelp({ name: o.helpName || o.name, base: new URL("locales/help/", base), piece: piece }); else hide("helpBtn");
+    if (F.help && o.base) wireHelp({ name: o.helpName || o.name, base: new URL("locales/help/", base), piece: piece, read: canRead() ? readAloud : null });
+    else hide("helpBtn");
     const first = await Promise.all([loadLocale(lang), loadKit(lang)]);
     I18N = first[0] || (await loadLocale("en")) || {};
     KIT = first[1] || (await loadKit("en")) || {};
@@ -817,7 +825,7 @@ export async function createApp(opts) {
 
     return { t: t, log: log, commit: commit, touch: changed, reset: reset, applyText: applyText, setLang: setLang, lang: function () { return lang; },
              texts: function () { return I18N; }, translate: texts, piece: piece, journal: journal, exportProject: exportProject, importProject: importProject,
-             openProject: applyProject, project: projectData, saveFile: saveFile, inOs: inOs(),
+             openProject: applyProject, project: projectData, saveFile: saveFile, inOs: inOs(), canRead: canRead, readAloud: readAloud,
              // the template's lists and states (shared/tpl.js): fill(root, lists), refill(holder, lists), state(el, name);
              // refill also puts the texts of the page language into the fresh copy (its pattern was kept in the first one)
              fill: fill, refill: function (holder, lists) { refill(holder, lists); if (holder && F.texts !== false) texts(holder); return holder; },

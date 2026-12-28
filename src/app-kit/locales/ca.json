@@ -61,5 +61,13 @@
  "osExt.api": "Fer servir serveis externs (API)",
  "osBad": "Aquest fitxer no conté configuració d’OpenLibs OS: {name}",
  "osLoaded": "Configuració del SO carregada: {name}",
- "osRemoved": "Configuració del SO treta d’aquest navegador"
+ "osRemoved": "Configuració del SO treta d’aquest navegador",
+ "readAloud": "Llegeix en veu alta",
+ "readStop": "Atura la lectura",
+ "readNoVoice": "Cap veu d’aquest dispositiu no llegeix aquesta llengua: {name}. Afegeix una veu a la configuració del dispositiu.",
+ "readNoLocal": "Només una veu per internet llegeix aquesta llengua: {name}. Per escoltar-la, desactiva «Només les veus d’aquest dispositiu» (Configuració → Veu).",
+ "readNetwork": "La veu no s’ha pogut connectar amb el seu servei de veu: comprova la connexió a internet.",
+ "readAllowed": "El navegador no ha permès llegir en veu alta: premeu «Llegeix en veu alta» un altre cop.",
+ "readBusy": "El so l’està fent servir una altra aplicació: torneu-ho a provar d’aquí a un moment.",
+ "readError": "La lectura s’ha aturat per un error. Torna-ho a provar."
 }

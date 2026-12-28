@@ -61,5 +61,13 @@
  "osExt.api": "Külső szolgáltatások (API-k) használata",
  "osBad": "Ez a fájl nem OpenLibs OS-beállítás: {name}",
  "osLoaded": "OS-beállítások betöltve: {name}",
- "osRemoved": "Az OS-beállítások eltávolítva ebből a böngészőből"
+ "osRemoved": "Az OS-beállítások eltávolítva ebből a böngészőből",
+ "readAloud": "Felolvasás",
+ "readStop": "Olvasás leállítása",
+ "readNoVoice": "Ennek az eszköznek egyik hangja sem olvassa ezt a nyelvet: {name}. Adjon hozzá hangot az eszköz beállításaiban.",
+ "readNoLocal": "Ezt a nyelvet csak egy interneten át működő hang olvassa: {name}. A meghallgatásához kapcsolja ki ezt: „Csak ennek az eszköznek a hangjai” (Beállítások → Hang).",
+ "readNetwork": "A hang nem érte el a beszédszolgáltatását: ellenőrizze az internetkapcsolatot.",
+ "readAllowed": "A böngésző nem engedte a felolvasást: nyomja meg még egyszer a „Felolvasás” gombot.",
+ "readBusy": "A hangot egy másik alkalmazás használja: próbálja újra egy kis idő múlva.",
+ "readError": "A felolvasás hiba miatt leállt. Próbálja újra."
 }

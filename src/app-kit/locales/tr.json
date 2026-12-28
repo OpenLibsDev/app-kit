@@ -61,5 +61,13 @@
  "osExt.api": "Dış hizmetleri (API) kullanma",
  "osBad": "Bu dosya OpenLibs OS ayarları değil: {name}",
  "osLoaded": "OS ayarları yüklendi: {name}",
- "osRemoved": "OS ayarları bu tarayıcıdan kaldırıldı"
+ "osRemoved": "OS ayarları bu tarayıcıdan kaldırıldı",
+ "readAloud": "Sesli oku",
+ "readStop": "Okumayı durdur",
+ "readNoVoice": "Bu cihazdaki hiçbir ses bu dili okumuyor: {name}. Cihazın ayarlarından bir ses ekleyin.",
+ "readNoLocal": "Bu dili yalnızca internet üzerinden çalışan bir ses okuyor: {name}. Dinlemek için “Yalnızca bu cihazın sesleri” seçeneğini kapatın (Ayarlar → Ses).",
+ "readNetwork": "Ses, konuşma hizmetine bağlanamadı: internet bağlantınızı kontrol edin.",
+ "readAllowed": "Tarayıcı sesli okumaya izin vermedi: “Sesli oku” düğmesine bir kez daha basın.",
+ "readBusy": "Ses başka bir uygulama tarafından kullanılıyor: biraz sonra yeniden deneyin.",
+ "readError": "Okuma bir hata nedeniyle durdu. Yeniden deneyin."
 }

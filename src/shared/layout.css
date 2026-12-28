@@ -182,3 +182,10 @@ body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a Germ
 .ol-os-chev { transition: transform .15s ease; }
 [aria-expanded="true"] > .ol-os-chev { transform: rotate(180deg); }
 .ol-in-os [data-ol-app] > .container-fluid.my-3 { margin-top: .75rem !important; }
+
+/* the part being read aloud (shared/read-aloud.js: "Read aloud" in the Instructions window and in the apps) */
+.ol-read-now { background-color: var(--bs-primary-bg-subtle) !important; box-shadow: 0 0 0 .25rem var(--bs-primary-bg-subtle); border-radius: .25rem;
+  scroll-margin: 5rem 0 1.5rem; }     /* brought into sight below the site's top bar */
+.modal .ol-read-now { scroll-margin: .75rem 0; }
+tr.ol-read-now > * { background-color: var(--bs-primary-bg-subtle) !important; }
+@media print { .ol-read-now { background-color: transparent !important; box-shadow: none; } }

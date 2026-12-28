@@ -61,5 +61,13 @@
  "osExt.api": "Usar serviços externos (APIs)",
  "osBad": "Este arquivo não contém configurações do OpenLibs OS: {name}",
  "osLoaded": "Configurações do SO carregadas: {name}",
- "osRemoved": "Configurações do SO removidas deste navegador"
+ "osRemoved": "Configurações do SO removidas deste navegador",
+ "readAloud": "Ler em voz alta",
+ "readStop": "Parar a leitura",
+ "readNoVoice": "Nenhuma voz deste dispositivo lê este idioma: {name}. Adicione uma voz nas configurações do dispositivo.",
+ "readNoLocal": "Só uma voz pela internet lê este idioma: {name}. Para ouvi-lo, desative “Só as vozes deste dispositivo” (Configurações → Voz).",
+ "readNetwork": "A voz não conseguiu se conectar ao serviço de voz: verifique a conexão com a internet.",
+ "readAllowed": "O navegador não permitiu ler em voz alta: toque em “Ler em voz alta” de novo.",
+ "readBusy": "O som está sendo usado por outro app: tente de novo daqui a pouco.",
+ "readError": "A leitura parou por causa de um erro. Tente de novo."
 }

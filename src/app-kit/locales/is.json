@@ -61,5 +61,13 @@
  "osExt.api": "Nota ytri þjónustur (API)",
  "osBad": "Þessi skrá inniheldur ekki stillingar OpenLibs OS: {name}",
  "osLoaded": "Stillingar stýrikerfis hlaðnar: {name}",
- "osRemoved": "Stillingar stýrikerfis fjarlægðar úr þessum vafra"
+ "osRemoved": "Stillingar stýrikerfis fjarlægðar úr þessum vafra",
+ "readAloud": "Lesa upphátt",
+ "readStop": "Hætta lestri",
+ "readNoVoice": "Engin rödd þessa tækis les þetta tungumál: {name}. Bættu við rödd í stillingum tækisins.",
+ "readNoLocal": "Aðeins rödd um netið les þetta tungumál: {name}. Til að hlusta skaltu slökkva á „Aðeins raddir þessa tækis“ (Stillingar → Rödd).",
+ "readNetwork": "Röddin náði ekki sambandi við talþjónustuna sína: athugaðu nettenginguna.",
+ "readAllowed": "Vafrinn leyfði ekki upplestur: ýttu aftur á „Lesa upphátt“.",
+ "readBusy": "Annað forrit er að nota hljóðið: reyndu aftur eftir smástund.",
+ "readError": "Lesturinn stöðvaðist vegna villu. Reyndu aftur."
 }
