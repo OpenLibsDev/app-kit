@@ -69,5 +69,11 @@
  "readNetwork": "Głos nie mógł połączyć się ze swoją usługą mowy: sprawdź połączenie z internetem.",
  "readAllowed": "Przeglądarka nie pozwoliła czytać na głos: naciśnij „Czytaj na głos” jeszcze raz.",
  "readBusy": "Dźwięk jest zajęty przez inną aplikację: spróbuj ponownie za chwilę.",
- "readError": "Czytanie zatrzymało się z powodu błędu. Spróbuj ponownie."
+ "readError": "Czytanie zatrzymało się z powodu błędu. Spróbuj ponownie.",
+ "offBtn": "Offline",
+ "offTitle": "Przygotuj do pracy bez sieci: zapisz {name} i wszystko, czego potrzebuje, na tym urządzeniu",
+ "offWait": "Wczytuję wszystko, czego potrzebuje {name}, i zapisuję na urządzeniu…",
+ "offDone": "Gotowe: {name} działa bez sieci (zapisano plików: {n}).",
+ "offPart": "Zapisano plików: {n}, nie udało się wczytać: {m}. Spróbuj ponownie z dostępem do sieci.",
+ "offLater": "Pomocnik pracy bez sieci nie jest jeszcze gotowy: odśwież stronę i naciśnij ponownie."
 }

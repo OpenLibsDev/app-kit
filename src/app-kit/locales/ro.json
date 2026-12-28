@@ -69,5 +69,11 @@
  "readNetwork": "Vocea nu s-a putut conecta la serviciul ei de vorbire: verificați conexiunea la internet.",
  "readAllowed": "Browserul nu a permis citirea cu voce tare: apăsați încă o dată „Citește cu voce tare”.",
  "readBusy": "Sunetul este folosit de altă aplicație: încercați din nou peste câteva clipe.",
- "readError": "Citirea s-a oprit din cauza unei erori. Încercați din nou."
+ "readError": "Citirea s-a oprit din cauza unei erori. Încercați din nou.",
+ "offBtn": "Offline",
+ "offTitle": "Pregătește pentru lucru fără rețea: păstrează {name} și tot ce îi trebuie pe acest dispozitiv",
+ "offWait": "Încarc tot ce îi trebuie aplicației {name} și păstrez pe dispozitiv…",
+ "offDone": "Gata: {name} funcționează fără rețea (fișiere păstrate: {n}).",
+ "offPart": "Fișiere păstrate: {n}, neîncărcate: {m}. Încearcă din nou cu rețea.",
+ "offLater": "Asistentul offline al site-ului nu este încă gata: reîncarcă pagina și apasă din nou."
 }

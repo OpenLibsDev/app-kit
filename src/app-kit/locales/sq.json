@@ -69,5 +69,11 @@
  "readNetwork": "Zëri nuk arriti të lidhej me shërbimin e tij të të folurit: kontrolloni lidhjen me internetin.",
  "readAllowed": "Shfletuesi nuk lejoi leximin me zë: shtypni edhe një herë „Lexo me zë”.",
  "readBusy": "Zëri po përdoret nga një aplikacion tjetër: provoni sërish pas pak.",
- "readError": "Leximi u ndal për shkak të një gabimi. Provoni përsëri."
+ "readError": "Leximi u ndal për shkak të një gabimi. Provoni përsëri.",
+ "offBtn": "Pa rrjet",
+ "offTitle": "Përgatit për punë pa rrjet: ruaj {name} dhe gjithçka që i duhet në këtë pajisje",
+ "offWait": "Po ngarkoj gjithçka që i duhet {name} dhe po e ruaj në pajisje…",
+ "offDone": "Gati: {name} punon pa rrjet ({n} skedarë të ruajtur).",
+ "offPart": "{n} skedarë të ruajtur, {m} nuk u ngarkuan: provo sërish me rrjet.",
+ "offLater": "Ndihmësi pa rrjet i faqes nuk është ende gati: rifresko faqen dhe shtyp sërish."
 }

@@ -69,5 +69,11 @@
  "readNetwork": "Suara tidak dapat terhubung ke layanan ucapannya: periksa koneksi internet.",
  "readAllowed": "Browser tidak mengizinkan membacakan teks: tekan “Bacakan” sekali lagi.",
  "readBusy": "Suara sedang dipakai aplikasi lain: coba lagi sebentar lagi.",
- "readError": "Pembacaan berhenti karena kesalahan. Coba lagi."
+ "readError": "Pembacaan berhenti karena kesalahan. Coba lagi.",
+ "offBtn": "Offline",
+ "offTitle": "Siapkan untuk bekerja offline: simpan {name} dan semua yang diperlukan di perangkat ini",
+ "offWait": "Memuat semua yang diperlukan {name} dan menyimpannya di perangkat…",
+ "offDone": "Siap: {name} berfungsi tanpa jaringan ({n} file disimpan).",
+ "offPart": "{n} file disimpan, {m} gagal dimuat: coba lagi saat ada jaringan.",
+ "offLater": "Pembantu offline situs belum siap: muat ulang halaman lalu tekan lagi."
 }

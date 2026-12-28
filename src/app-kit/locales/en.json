@@ -69,5 +69,11 @@
  "readNetwork": "The voice could not reach its speech service: check the internet connection.",
  "readAllowed": "The browser did not allow reading aloud: press “Read aloud” once more.",
  "readBusy": "The sound is busy with another app: try again in a moment.",
- "readError": "Reading stopped because of an error. Try again."
+ "readError": "Reading stopped because of an error. Try again.",
+ "offBtn": "Offline",
+ "offTitle": "Prepare to work offline: keep {name} and everything it needs on this device",
+ "offWait": "Loading everything {name} needs and keeping it on this device…",
+ "offDone": "Ready: {name} works without the network ({n} files kept).",
+ "offPart": "Kept {n} files, {m} could not be loaded: try again with the network.",
+ "offLater": "The site's offline helper is not ready yet: reload the page and press again."
 }

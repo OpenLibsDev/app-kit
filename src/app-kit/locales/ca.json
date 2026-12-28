@@ -69,5 +69,11 @@
  "readNetwork": "La veu no s’ha pogut connectar amb el seu servei de veu: comprova la connexió a internet.",
  "readAllowed": "El navegador no ha permès llegir en veu alta: premeu «Llegeix en veu alta» un altre cop.",
  "readBusy": "El so l’està fent servir una altra aplicació: torneu-ho a provar d’aquí a un moment.",
- "readError": "La lectura s’ha aturat per un error. Torna-ho a provar."
+ "readError": "La lectura s’ha aturat per un error. Torna-ho a provar.",
+ "offBtn": "Sense connexió",
+ "offTitle": "Prepara per treballar sense connexió: desa {name} i tot el que cal en aquest dispositiu",
+ "offWait": "Carregant tot el que necessita {name} i desant-ho al dispositiu…",
+ "offDone": "Fet: {name} funciona sense xarxa ({n} fitxers desats).",
+ "offPart": "{n} fitxers desats, {m} no s'han pogut carregar: torna-ho a provar amb xarxa.",
+ "offLater": "L'assistent sense connexió del lloc encara no està a punt: recarrega la pàgina i torna-hi."
 }

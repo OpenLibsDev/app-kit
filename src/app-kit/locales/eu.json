@@ -69,5 +69,11 @@
  "readNetwork": "Ahotsak ezin izan du bere ahots-zerbitzuarekin konektatu: egiaztatu interneteko konexioa.",
  "readAllowed": "Nabigatzaileak ez du utzi ozen irakurtzen: sakatu «Irakurri ozen» berriro.",
  "readBusy": "Soinua beste aplikazio bat erabiltzen ari da: saiatu berriro une batean.",
- "readError": "Irakurketa gelditu egin da errore baten ondorioz. Saiatu berriro."
+ "readError": "Irakurketa gelditu egin da errore baten ondorioz. Saiatu berriro.",
+ "offBtn": "Konexiorik gabe",
+ "offTitle": "Prestatu konexiorik gabe lan egiteko: gorde {name} eta behar duen guztia gailu honetan",
+ "offWait": "{name}-k behar duen guztia kargatzen eta gailuan gordetzen…",
+ "offDone": "Prest: {name} sarerik gabe dabil ({n} fitxategi gordeta).",
+ "offPart": "{n} fitxategi gordeta, {m} ezin izan dira kargatu: saiatu berriro sarearekin.",
+ "offLater": "Webgunearen konexiorik gabeko laguntzailea ez dago prest oraindik: freskatu orria eta sakatu berriro."
 }

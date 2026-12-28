@@ -69,5 +69,11 @@
  "readNetwork": "A voz não conseguiu se conectar ao serviço de voz: verifique a conexão com a internet.",
  "readAllowed": "O navegador não permitiu ler em voz alta: toque em “Ler em voz alta” de novo.",
  "readBusy": "O som está sendo usado por outro app: tente de novo daqui a pouco.",
- "readError": "A leitura parou por causa de um erro. Tente de novo."
+ "readError": "A leitura parou por causa de um erro. Tente de novo.",
+ "offBtn": "Offline",
+ "offTitle": "Preparar para trabalhar offline: salvar {name} e tudo o que for preciso neste dispositivo",
+ "offWait": "Carregando tudo o que {name} precisa e salvando no dispositivo…",
+ "offDone": "Pronto: {name} funciona sem internet ({n} arquivos salvos).",
+ "offPart": "{n} arquivos salvos, {m} não puderam ser carregados: tente de novo com internet.",
+ "offLater": "O assistente offline do site ainda não está pronto: recarregue a página e clique de novo."
 }

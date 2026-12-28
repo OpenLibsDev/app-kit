@@ -69,5 +69,11 @@
  "readNetwork": "La voce non è riuscita a raggiungere il suo servizio vocale: controlla la connessione a Internet.",
  "readAllowed": "Il browser non ha permesso la lettura ad alta voce: premi di nuovo «Leggi ad alta voce».",
  "readBusy": "L’audio è occupato da un’altra app: riprova tra un momento.",
- "readError": "La lettura si è interrotta per un errore. Riprova."
+ "readError": "La lettura si è interrotta per un errore. Riprova.",
+ "offBtn": "Offline",
+ "offTitle": "Prepara per lavorare offline: conserva {name} e tutto ciò che serve su questo dispositivo",
+ "offWait": "Carico tutto ciò che serve a {name} e lo conservo sul dispositivo…",
+ "offDone": "Pronto: {name} funziona senza rete ({n} file conservati).",
+ "offPart": "{n} file conservati, {m} non caricati: riprova con la rete.",
+ "offLater": "L'assistente offline del sito non è ancora pronto: ricarica la pagina e premi di nuovo."
 }

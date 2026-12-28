@@ -46,6 +46,9 @@
  * createApp() first puts the frame with them into the page (mountApp()), unless the page already holds the app
  * (an element with data-ol-app: the site renders it on the server with the same rules, _inc/tpl.php).
  * Texts: the app's locales, then App-Kit's own (app-kit/locales: the toolbar, the windows, the cards' titles).
+ * "Offline" (features.offline, on unless false): on a site of your own the toolbar gets the button that keeps the app on
+ * the device, once the page has registered App-Kit's worker (offline-worker.js, copied next to the page as sw.js:
+ * navigator.serviceWorker.register("./sw.js")); shared/offline.js. On openlibs.dev the site gives its own.
  * License: MIT.
  */
 import { Modal } from "bootstrap";   // the page's import map: the Bootstrap ES module
@@ -58,6 +61,7 @@ import { inOs, linkToOs } from "../shared/os-link.js";               // the app 
 import { osSettings, readOsSettings, externalOn, externalAllowed, saveOsSettings, removeOsSettings, onOsSettings, mayAdmin } from "../shared/os-settings.js";
 import { saveFile } from "@openlibsdev/image-forge";   // the one place of the site that saves files
 import { appLink, appIcon } from "../shared/places.js";   // where the other apps and their icons are
+import { wireOffline } from "../shared/offline.js";          // "Offline" on a site of your own (its worker: offline-worker.js)
 import { loadBlocks, pageBlocks, render, block, fill, refill, state } from "../shared/tpl.js";   // the templates: app-kit_tpl.html + the app's x_tpl.html
 import { oneLine } from "../shared/one-line.js";   // a row on one line that moves sideways: the toolbar, the journal's filters
 
@@ -561,7 +565,7 @@ export async function createApp(opts) {
     const $ = function (id) { return document.getElementById(id); };
     const hide = function (id) { const el = $(id); if (el) el.classList.add("d-none"); };
     const base = o.base ? String(o.base).replace(/\/?$/, "/") : "./";
-    let I18N = {}, KIT = {}, lang = o.lang || "en", history = [], index = -1, autosave = null, journal = null;
+    let I18N = {}, KIT = {}, lang = o.lang || "en", history = [], index = -1, autosave = null, journal = null, offline = null;
 
     /* ----- texts ----- */
     async function loadLocale(code) {
@@ -585,6 +589,7 @@ export async function createApp(opts) {
         document.documentElement.setAttribute("lang", lang);
         document.documentElement.setAttribute("dir", RTL.indexOf(lang) >= 0 ? "rtl" : "ltr");
         texts(root || document);
+        if (offline) offline.text();
         if (o.onText) try { o.onText(); } catch (_) {}
     }
     /* the texts of a part of the page (an element, or a piece copied from the template) */
@@ -769,8 +774,9 @@ export async function createApp(opts) {
             open: function (file, places) { return deliver(o.slug, file, places, log); },
             journal: function () { return journal ? journal.entries() : []; },
             lang: function (code) { return setLang(code).then(function () { return lang; }); },
-            // the site's "Prepare to work offline" for this page (the OS gets its apps ready with it): the site's
-            // offline.js answers the event "ol:prepare" with its work; it may still be loading, so ask again a few times
+            // "Prepare to work offline" for this page (the OS gets its apps ready with it): the site's offline.js, or
+            // App-Kit's own (shared/offline.js, on a site of your own), answers the event "ol:prepare" with its work;
+            // it may still be loading, so ask again a few times
             offline: async function () {
                 for (let i = 0; i < 80; i++) {
                     const ev = new CustomEvent("ol:prepare", { detail: { work: null } });
@@ -851,6 +857,13 @@ export async function createApp(opts) {
     if (inOs()) linkToOs({ slug: o.slug, name: o.name, version: o.version, methods: osMethods(), journal: journal });
     else wireOsSettings();
     if (F.share !== false) wireShare({ slug: o.slug, lang: lang, log: log });
+    // "Offline" (shared/offline.js): on a site of your own the button shows once App-Kit's worker (offline-worker.js,
+    // registered by the page) serves the page; on openlibs.dev the site's own button fills the slot and this does nothing
+    if (F.offline !== false) {
+        const slot = function (n) { return document.querySelector('[data-ol-app] [data-slot="' + n + '"]'); };
+        offline = wireOffline({ slot: slot("offline"), status: slot("offline-status"), t: t,
+                                name: function () { const h = $("h1"); return (h && h.textContent.trim()) || o.name; } });
+    }
     // the first onText ran while the app was still waiting for this object (its own t() had no texts yet):
     // tell it once more right after it has the object
     if (o.onText) setTimeout(function () { try { o.onText(); } catch (_) {} }, 0);

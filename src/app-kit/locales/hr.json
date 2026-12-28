@@ -69,5 +69,11 @@
  "readNetwork": "Glas se nije mogao povezati sa svojom govornom uslugom: provjerite internetsku vezu.",
  "readAllowed": "Preglednik nije dopustio čitanje naglas: pritisnite „Pročitaj naglas” još jednom.",
  "readBusy": "Zvuk koristi druga aplikacija: pokušajte ponovno za trenutak.",
- "readError": "Čitanje se zaustavilo zbog pogreške. Pokušajte ponovno."
+ "readError": "Čitanje se zaustavilo zbog pogreške. Pokušajte ponovno.",
+ "offBtn": "Izvanmrežno",
+ "offTitle": "Pripremi za rad bez mreže: spremi {name} i sve potrebno na ovaj uređaj",
+ "offWait": "Učitavam sve što {name} treba i spremam na uređaj…",
+ "offDone": "Gotovo: {name} radi bez mreže (spremljeno datoteka: {n}).",
+ "offPart": "Spremljeno datoteka: {n}, nije učitano: {m}. Pokušajte ponovno s mrežom.",
+ "offLater": "Pomoćnik za rad bez mreže još nije spreman: osvježite stranicu i pritisnite ponovno."
 }

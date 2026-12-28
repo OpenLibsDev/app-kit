@@ -69,5 +69,11 @@
  "readNetwork": "Hlas se nemohl spojit se svou hlasovou službou: zkontrolujte připojení k internetu.",
  "readAllowed": "Prohlížeč nedovolil číst nahlas: stiskněte „Přečíst nahlas“ ještě jednou.",
  "readBusy": "Zvuk používá jiná aplikace: zkuste to za chvíli znovu.",
- "readError": "Čtení se zastavilo kvůli chybě. Zkuste to znovu."
+ "readError": "Čtení se zastavilo kvůli chybě. Zkuste to znovu.",
+ "offBtn": "Offline",
+ "offTitle": "Připravit na práci bez sítě: uložit {name} a vše potřebné do tohoto zařízení",
+ "offWait": "Načítám vše, co {name} potřebuje, a ukládám to do zařízení…",
+ "offDone": "Hotovo: {name} funguje bez sítě (uloženo souborů: {n}).",
+ "offPart": "Uloženo souborů: {n}, nepodařilo se načíst: {m}. Zkuste to znovu se sítí.",
+ "offLater": "Pomocník pro práci bez sítě ještě není připraven: obnovte stránku a stiskněte znovu."
 }

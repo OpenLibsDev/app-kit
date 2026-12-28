@@ -69,5 +69,11 @@
  "readNetwork": "La voz no pudo conectar con su servicio de voz: comprueba la conexión a internet.",
  "readAllowed": "El navegador no permitió leer en voz alta: pulsa «Leer en voz alta» otra vez.",
  "readBusy": "El sonido está ocupado por otra aplicación: inténtalo de nuevo en un momento.",
- "readError": "La lectura se detuvo por un error. Inténtalo de nuevo."
+ "readError": "La lectura se detuvo por un error. Inténtalo de nuevo.",
+ "offBtn": "Sin conexión",
+ "offTitle": "Preparar para trabajar sin conexión: guardar {name} y todo lo necesario en este dispositivo",
+ "offWait": "Cargando todo lo que necesita {name} y guardándolo en el dispositivo…",
+ "offDone": "Listo: {name} funciona sin conexión ({n} archivos guardados).",
+ "offPart": "{n} archivos guardados, {m} no se pudieron cargar: inténtalo de nuevo con conexión.",
+ "offLater": "El asistente sin conexión del sitio aún no está listo: recarga la página y vuelve a pulsar."
 }

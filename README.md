@@ -108,6 +108,18 @@ The template (`my-app_tpl.html`) gives the app's blocks; App-Kit's frame (`src/a
 
 The texts (`locales/en.json`, and one file for each other language): `{ "textLabel": "Text", "logSaved": "Saved {name}" }`. In the code: `app.t("logSaved", { name })`, `app.log("ok", text)`, `app.piece("row")` (a copy of a block with its texts).
 
+## Working offline
+
+The toolbar gets an **Offline** button: it keeps the app and everything it needs on the device, so the app opens and works without the network. It needs one file on your site, App-Kit's service worker: copy `src/app-kit/offline-worker.js` next to your page as `sw.js` and register it there:
+
+```html
+<script>
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+</script>
+```
+
+Without it there is no button, so a page never shows one that cannot work. The worker serves only the files the button kept (your site's files from the network first, so an update is never mixed with old code; the kept copy only without the network); every other request of your site goes to the network as before. The button's texts come in the 29 languages. No button at all: `createApp({ features: { offline: false } })`. An app adds work of its own to it with the event `ol:offline` (`e.detail.wait.push(promise)`), e.g. a file it loads only later.
+
 ## Demo
 
 `demo/` is such an app, whole: a greeting card — a text, its size, two colors and a plain or a gradient background. It has everything App-Kit gives: the toolbar, undo and redo, Export and Import of the project, the autosave and "Restore", the Journal, the Instructions, 29 languages and the two themes. Serve the package folder and open it:
@@ -125,7 +137,7 @@ Its files are the ones an app of your own needs: the interface (`demo/card_ui.js
 
 ## The shared pieces
 
-In `src/shared/`, imported as `@openlibsdev/app-kit/shared/<file>`: `autosave.js`, `color-picker.js`, `help-modal.js`, `intro.js`, `one-line.js`, `os-link.js`, `os-settings.js`, `places.js`, `read-aloud.js`, `share.js`, `text-font.js`, `tpl.js`. `layout.css` holds the styles every app has (App-Kit links it when the page does not).
+In `src/shared/`, imported as `@openlibsdev/app-kit/shared/<file>`: `autosave.js`, `color-picker.js`, `help-modal.js`, `intro.js`, `offline.js`, `one-line.js`, `os-link.js`, `os-settings.js`, `places.js`, `read-aloud.js`, `share.js`, `text-font.js`, `tpl.js`. `layout.css` holds the styles every app has (App-Kit links it when the page does not).
 
 `shared/places.js` says where the other apps are: on openlibs.dev their pages; elsewhere the links lead to openlibs.dev, unless you give your own addresses:
 

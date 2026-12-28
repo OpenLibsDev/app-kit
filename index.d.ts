@@ -92,6 +92,8 @@ export interface Features {
   texts?: boolean;
   intro?: boolean;
   share?: boolean;
+  /** the Offline button (on a site of your own it shows once App-Kit's worker, src/app-kit/offline-worker.js, serves the page) */
+  offline?: boolean;
   [feature: string]: unknown;
 }
 

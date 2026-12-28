@@ -69,5 +69,11 @@
  "readNetwork": "Röddin náði ekki sambandi við talþjónustuna sína: athugaðu nettenginguna.",
  "readAllowed": "Vafrinn leyfði ekki upplestur: ýttu aftur á „Lesa upphátt“.",
  "readBusy": "Annað forrit er að nota hljóðið: reyndu aftur eftir smástund.",
- "readError": "Lesturinn stöðvaðist vegna villu. Reyndu aftur."
+ "readError": "Lesturinn stöðvaðist vegna villu. Reyndu aftur.",
+ "offBtn": "Án nets",
+ "offTitle": "Undirbúa vinnu án nets: geyma {name} og allt sem þarf á þessu tæki",
+ "offWait": "Sæki allt sem {name} þarf og geymi á tækinu…",
+ "offDone": "Tilbúið: {name} virkar án nets ({n} skrár geymdar).",
+ "offPart": "{n} skrár geymdar, ekki tókst að sækja {m}: reyndu aftur með neti.",
+ "offLater": "Hjálparforrit vefsins án nets er ekki tilbúið: endurhlaðið síðuna og ýtið aftur."
 }

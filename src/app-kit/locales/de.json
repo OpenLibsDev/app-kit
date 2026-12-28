@@ -69,5 +69,11 @@
  "readNetwork": "Die Stimme hat ihren Sprachdienst nicht erreicht: Prüfen Sie die Internetverbindung.",
  "readAllowed": "Der Browser hat das Vorlesen nicht erlaubt: Drücken Sie noch einmal „Vorlesen“.",
  "readBusy": "Der Ton wird gerade von einer anderen App benutzt: Versuchen Sie es gleich noch einmal.",
- "readError": "Das Vorlesen wurde wegen eines Fehlers beendet. Versuchen Sie es noch einmal."
+ "readError": "Das Vorlesen wurde wegen eines Fehlers beendet. Versuchen Sie es noch einmal.",
+ "offBtn": "Offline",
+ "offTitle": "Für die Offline-Nutzung vorbereiten: {name} und alles Nötige auf diesem Gerät speichern",
+ "offWait": "Lade alles, was {name} braucht, und speichere es auf diesem Gerät…",
+ "offDone": "Fertig: {name} funktioniert ohne Netz ({n} Dateien gespeichert).",
+ "offPart": "{n} Dateien gespeichert, {m} konnten nicht geladen werden: mit Netz erneut versuchen.",
+ "offLater": "Der Offline-Helfer der Website ist noch nicht bereit: Seite neu laden und erneut drücken."
 }

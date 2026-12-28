@@ -69,5 +69,11 @@
  "readNetwork": "Ses, konuşma hizmetine bağlanamadı: internet bağlantınızı kontrol edin.",
  "readAllowed": "Tarayıcı sesli okumaya izin vermedi: “Sesli oku” düğmesine bir kez daha basın.",
  "readBusy": "Ses başka bir uygulama tarafından kullanılıyor: biraz sonra yeniden deneyin.",
- "readError": "Okuma bir hata nedeniyle durdu. Yeniden deneyin."
+ "readError": "Okuma bir hata nedeniyle durdu. Yeniden deneyin.",
+ "offBtn": "Çevrimdışı",
+ "offTitle": "Çevrimdışı çalışmaya hazırla: {name} ve gereken her şeyi bu cihazda sakla",
+ "offWait": "{name} için gereken her şey yükleniyor ve cihazda saklanıyor…",
+ "offDone": "Hazır: {name} ağ olmadan çalışır ({n} dosya saklandı).",
+ "offPart": "{n} dosya saklandı, {m} yüklenemedi: ağa bağlıyken yeniden deneyin.",
+ "offLater": "Sitenin çevrimdışı yardımcısı henüz hazır değil: sayfayı yenileyip yeniden basın."
 }

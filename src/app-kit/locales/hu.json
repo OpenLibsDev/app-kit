@@ -69,5 +69,11 @@
  "readNetwork": "A hang nem érte el a beszédszolgáltatását: ellenőrizze az internetkapcsolatot.",
  "readAllowed": "A böngésző nem engedte a felolvasást: nyomja meg még egyszer a „Felolvasás” gombot.",
  "readBusy": "A hangot egy másik alkalmazás használja: próbálja újra egy kis idő múlva.",
- "readError": "A felolvasás hiba miatt leállt. Próbálja újra."
+ "readError": "A felolvasás hiba miatt leállt. Próbálja újra.",
+ "offBtn": "Offline",
+ "offTitle": "Felkészítés hálózat nélküli munkára: a(z) {name} és minden szükséges fájl mentése erre az eszközre",
+ "offWait": "Betöltöm, amire a(z) {name} alkalmazásnak szüksége van, és mentem az eszközre…",
+ "offDone": "Kész: a(z) {name} hálózat nélkül is működik ({n} fájl mentve).",
+ "offPart": "{n} fájl mentve, {m} nem tölthető be: próbálja újra hálózattal.",
+ "offLater": "A webhely offline segédje még nem áll készen: töltse újra az oldalt, és nyomja meg ismét."
 }
