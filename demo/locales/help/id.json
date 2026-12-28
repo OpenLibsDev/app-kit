@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Memulai",
+   "Ketik teks kartu, lalu pilih ukuran, warna, dan latarnya. Kartu berubah saat Anda mengetik."
+  ],
+  [
+   "Urungkan dan proyek",
+   "Ctrl+Z mengurungkan perubahan, Ctrl+Y mengembalikannya. “Ekspor” menyimpan kartu ke file proyek dan “Impor” membukanya lagi. Browser juga menyimpan pekerjaan Anda sendiri: “Pulihkan pekerjaan yang belum disimpan” mengembalikannya."
+  ],
+  [
+   "Dibuat dengan App-Kit",
+   "Aplikasi ini hanya menulis kartu. Bilah alat, urungkan, “Ekspor” dan “Impor”, “Log”, petunjuk ini, 29 bahasa, dan dua tema berasal dari App-Kit."
+  ]
+ ]
+}

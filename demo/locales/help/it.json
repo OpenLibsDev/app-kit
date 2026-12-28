@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Per iniziare",
+   "Scrivete il testo del biglietto, poi scegliete dimensione, colori e sfondo. Il biglietto cambia mentre scrivete."
+  ],
+  [
+   "Annulla e il progetto",
+   "Ctrl+Z annulla una modifica, Ctrl+Y la ripristina. «Esporta» salva il biglietto in un file di progetto e «Importa» lo riapre. Anche il browser conserva da sé il vostro lavoro: «Ripristina il lavoro non salvato» lo recupera."
+  ],
+  [
+   "Fatto con App-Kit",
+   "Questa app scrive solo il biglietto. La barra degli strumenti, annulla, «Esporta» e «Importa», il «Registro», queste istruzioni, le 29 lingue e i due temi vengono da App-Kit."
+  ]
+ ]
+}

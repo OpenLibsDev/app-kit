@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Primeiros passos",
+   "Escreva o texto do cartão e depois escolha o tamanho, as cores e o fundo. O cartão muda enquanto escreve."
+  ],
+  [
+   "Anular e o projeto",
+   "Ctrl+Z anula uma alteração e Ctrl+Y refá-la. «Exportar» guarda o cartão num ficheiro de projeto e «Importar» abre-o de novo. O navegador também guarda o seu trabalho por si: «Restaurar trabalho não guardado» recupera-o."
+  ],
+  [
+   "Feito com o App-Kit",
+   "Esta aplicação só escreve o cartão. A barra de ferramentas, anular, «Exportar» e «Importar», o «Registo», estas instruções, as 29 línguas e os dois temas vêm do App-Kit."
+  ]
+ ]
+}

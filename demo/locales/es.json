@@ -1,0 +1,12 @@
+{
+ "defaultText": "¡Hola!",
+ "secText": "Texto",
+ "lblText": "Texto de la tarjeta",
+ "lblSize": "Tamaño",
+ "secLook": "Aspecto",
+ "lblStyle": "Fondo",
+ "stylePlain": "Liso",
+ "styleGradient": "Degradado",
+ "lblBg": "Color de la tarjeta",
+ "lblColor": "Color del texto"
+}

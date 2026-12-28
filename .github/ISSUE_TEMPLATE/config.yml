@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://github.com/OpenLibsDev/app-kit#readme
+    about: How to build an app of your own on App-Kit
+  - name: The OpenLibs apps
+    url: https://openlibs.dev/en/app/
+    about: The apps built on App-Kit, in 29 languages

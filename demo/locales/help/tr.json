@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Başlarken",
+   "Kartın metnini yazın, ardından boyutunu, renklerini ve arka planını seçin. Kart siz yazarken değişir."
+  ],
+  [
+   "Geri alma ve proje",
+   "Ctrl+Z bir değişikliği geri alır, Ctrl+Y yineler. “Dışa aktar” kartı bir proje dosyasına kaydeder, “İçe aktar” onu yeniden açar. Tarayıcı da çalışmanızı kendiliğinden saklar: “Kaydedilmemiş çalışmayı geri yükle” onu geri getirir."
+  ],
+  [
+   "App-Kit ile yapıldı",
+   "Bu uygulama yalnızca kartı yazar. Araç çubuğu, geri alma, “Dışa aktar” ve “İçe aktar”, “Günlük”, bu talimatlar, 29 dil ve iki tema App-Kit'ten gelir."
+  ]
+ ]
+}

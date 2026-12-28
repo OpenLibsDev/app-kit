@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Erste Schritte",
+   "Geben Sie den Text der Karte ein und wählen Sie dann Größe, Farben und Hintergrund. Die Karte ändert sich schon beim Tippen."
+  ],
+  [
+   "Rückgängig und das Projekt",
+   "Strg+Z macht eine Änderung rückgängig, Strg+Y stellt sie wieder her. „Export“ speichert die Karte als Projektdatei, „Import“ öffnet sie wieder. Der Browser bewahrt Ihre Arbeit auch selbst auf: „Nicht gespeicherte Arbeit wiederherstellen“ holt sie zurück."
+  ],
+  [
+   "Mit App-Kit gemacht",
+   "Diese App schreibt nur die Karte. Die Werkzeugleiste, Rückgängig, „Export“ und „Import“, das „Protokoll“, diese Anleitung, die 29 Sprachen und die zwei Designs kommen von App-Kit."
+  ]
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "defaultText": "Hallo!",
+ "secText": "Text",
+ "lblText": "Text der Karte",
+ "lblSize": "Größe",
+ "secLook": "Aussehen",
+ "lblStyle": "Hintergrund",
+ "stylePlain": "Einfarbig",
+ "styleGradient": "Verlauf",
+ "lblBg": "Kartenfarbe",
+ "lblColor": "Textfarbe"
+}

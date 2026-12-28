@@ -1,0 +1,12 @@
+{
+ "defaultText": "Привіт!",
+ "secText": "Текст",
+ "lblText": "Текст листівки",
+ "lblSize": "Розмір",
+ "secLook": "Вигляд",
+ "lblStyle": "Тло",
+ "stylePlain": "Однотонне",
+ "styleGradient": "Градієнт",
+ "lblBg": "Колір листівки",
+ "lblColor": "Колір тексту"
+}

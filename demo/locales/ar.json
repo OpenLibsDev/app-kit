@@ -1,0 +1,12 @@
+{
+ "defaultText": "مرحبًا!",
+ "secText": "النص",
+ "lblText": "نص البطاقة",
+ "lblSize": "الحجم",
+ "secLook": "المظهر",
+ "lblStyle": "الخلفية",
+ "stylePlain": "لون واحد",
+ "styleGradient": "تدرّج",
+ "lblBg": "لون البطاقة",
+ "lblColor": "لون النص"
+}

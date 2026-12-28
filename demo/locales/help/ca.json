@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Primers passos",
+   "Escriviu el text de la targeta i després trieu-ne la mida, els colors i el fons. La targeta canvia mentre escriviu."
+  ],
+  [
+   "Desfer i el projecte",
+   "Ctrl+Z desfà un canvi i Ctrl+Y el torna a fer. «Exporta» desa la targeta en un fitxer de projecte i «Importa» el torna a obrir. El navegador també desa la feina pel seu compte: «Restaura el treball no desat» la recupera."
+  ],
+  [
+   "Fet amb App-Kit",
+   "Aquesta aplicació només escriu la targeta. La barra d'eines, desfer, «Exporta» i «Importa», el «Registre», aquestes instruccions, les 29 llengües i els dos temes vénen d'App-Kit."
+  ]
+ ]
+}

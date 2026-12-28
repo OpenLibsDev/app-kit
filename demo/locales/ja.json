@@ -1,0 +1,12 @@
+{
+ "defaultText": "こんにちは！",
+ "secText": "テキスト",
+ "lblText": "カードの文字",
+ "lblSize": "サイズ",
+ "secLook": "見た目",
+ "lblStyle": "背景",
+ "stylePlain": "単色",
+ "styleGradient": "グラデーション",
+ "lblBg": "カードの色",
+ "lblColor": "文字の色"
+}

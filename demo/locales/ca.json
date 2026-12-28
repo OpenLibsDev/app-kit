@@ -1,0 +1,12 @@
+{
+ "defaultText": "Hola!",
+ "secText": "Text",
+ "lblText": "Text de la targeta",
+ "lblSize": "Mida",
+ "secLook": "Aspecte",
+ "lblStyle": "Fons",
+ "stylePlain": "Llis",
+ "styleGradient": "Degradat",
+ "lblBg": "Color de la targeta",
+ "lblColor": "Color del text"
+}

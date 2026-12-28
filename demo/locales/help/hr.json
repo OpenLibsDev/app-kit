@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Početak",
+   "Upišite tekst čestitke, a zatim odaberite veličinu, boje i pozadinu. Čestitka se mijenja dok tipkate."
+  ],
+  [
+   "Poništavanje i projekt",
+   "Ctrl+Z poništava promjenu, Ctrl+Y je vraća. „Izvoz“ sprema čestitku u datoteku projekta, a „Uvoz“ je ponovno otvara. Preglednik i sam čuva vaš rad: „Vrati nespremljeni rad“ ga vraća."
+  ],
+  [
+   "Napravljeno s App-Kitom",
+   "Ova aplikacija piše samo čestitku. Alatna traka, poništavanje, „Izvoz“ i „Uvoz“, „Zapisnik“, ove upute, 29 jezika i dvije teme dolaze iz App-Kita."
+  ]
+ ]
+}

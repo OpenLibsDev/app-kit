@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Pierwsze kroki",
+   "Wpisz tekst kartki, a potem wybierz rozmiar, kolory i tło. Kartka zmienia się już podczas pisania."
+  ],
+  [
+   "Cofanie i projekt",
+   "Ctrl+Z cofa zmianę, Ctrl+Y ją przywraca. „Eksport” zapisuje kartkę w pliku projektu, a „Import” otwiera go ponownie. Przeglądarka sama też przechowuje twoją pracę: „Przywróć niezapisaną pracę” ją odzyska."
+  ],
+  [
+   "Zrobione z App-Kit",
+   "Ta aplikacja pisze tylko kartkę. Pasek narzędzi, cofanie, „Eksport” i „Import”, „Dziennik”, ta instrukcja, 29 języków i dwa motywy pochodzą z App-Kit."
+  ]
+ ]
+}

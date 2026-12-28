@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Primeiros passos",
+   "Escreva o texto do cartão e depois escolha o tamanho, as cores e o fundo. O cartão muda enquanto você digita."
+  ],
+  [
+   "Desfazer e o projeto",
+   "Ctrl+Z desfaz uma alteração e Ctrl+Y a refaz. “Exportar” salva o cartão em um arquivo de projeto e “Importar” o abre de novo. O navegador também guarda o seu trabalho sozinho: “Restaurar trabalho não salvo” o recupera."
+  ],
+  [
+   "Feito com o App-Kit",
+   "Este app só escreve o cartão. A barra de ferramentas, desfazer, “Exportar” e “Importar”, o “Registro”, estas instruções, os 29 idiomas e os dois temas vêm do App-Kit."
+  ]
+ ]
+}

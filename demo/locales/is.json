@@ -1,0 +1,12 @@
+{
+ "defaultText": "Halló!",
+ "secText": "Texti",
+ "lblText": "Texti kortsins",
+ "lblSize": "Stærð",
+ "secLook": "Útlit",
+ "lblStyle": "Bakgrunnur",
+ "stylePlain": "Einlitur",
+ "styleGradient": "Litastigull",
+ "lblBg": "Litur kortsins",
+ "lblColor": "Litur textans"
+}

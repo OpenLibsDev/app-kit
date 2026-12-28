@@ -1,0 +1,12 @@
+{
+ "defaultText": "Bok!",
+ "secText": "Tekst",
+ "lblText": "Tekst čestitke",
+ "lblSize": "Veličina",
+ "secLook": "Izgled",
+ "lblStyle": "Pozadina",
+ "stylePlain": "Jednobojna",
+ "styleGradient": "Prijelaz",
+ "lblBg": "Boja čestitke",
+ "lblColor": "Boja teksta"
+}

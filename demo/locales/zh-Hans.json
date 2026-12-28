@@ -1,0 +1,12 @@
+{
+ "defaultText": "你好！",
+ "secText": "文字",
+ "lblText": "卡片文字",
+ "lblSize": "大小",
+ "secLook": "外观",
+ "lblStyle": "背景",
+ "stylePlain": "纯色",
+ "styleGradient": "渐变",
+ "lblBg": "卡片颜色",
+ "lblColor": "文字颜色"
+}

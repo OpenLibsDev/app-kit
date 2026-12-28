@@ -1,8 +1,10 @@
 # App-Kit
 
+[![npm](https://img.shields.io/npm/v/@openlibsdev/app-kit?label=npm&color=0d6efd)](https://www.npmjs.com/package/@openlibsdev/app-kit) [![CI](https://github.com/OpenLibsDev/app-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/OpenLibsDev/app-kit/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-198754)](https://github.com/OpenLibsDev/app-kit/blob/main/LICENSE) [![Texts in 29 languages](https://img.shields.io/badge/texts-29_languages-6f42c1)](https://openlibs.dev/en/app/)
+
 **The frame every OpenLibs app is built in: toolbar, undo and redo, journal, help, saving and opening projects, autosave, files between apps, 29 languages, light and dark themes, and the HTML template engine of the apps.**
 
-[npm](https://www.npmjs.com/package/@openlibsdev/app-kit) · [All OpenLibs libraries](https://openlibs.dev/en/lib/) · [The apps](https://openlibs.dev/en/app/)
+[Demo page](demo/index.html) · [npm](https://www.npmjs.com/package/@openlibsdev/app-kit) · [All OpenLibs libraries](https://openlibs.dev/en/lib/) · [The apps](https://openlibs.dev/en/app/)
 
 Every app on [openlibs.dev](https://openlibs.dev) is its library plus an interface built on App-Kit: the app writes only its own part, App-Kit gives the rest the same in every app —
 
@@ -106,6 +108,17 @@ The template (`my-app_tpl.html`) gives the app's blocks; App-Kit's frame (`src/a
 
 The texts (`locales/en.json`, and one file for each other language): `{ "textLabel": "Text", "logSaved": "Saved {name}" }`. In the code: `app.t("logSaved", { name })`, `app.log("ok", text)`, `app.piece("row")` (a copy of a block with its texts).
 
+## Demo
+
+`demo/` is such an app, whole: a greeting card — a text, its size, two colors and a plain or a gradient background. It has everything App-Kit gives: the toolbar, undo and redo, Export and Import of the project, the autosave and "Restore", the Journal, the Instructions, 29 languages and the two themes. Serve the package folder and open it:
+
+```sh
+npx serve .
+# then http://localhost:3000/demo/
+```
+
+Its files are the ones an app of your own needs: the interface (`demo/card_ui.js`, about 100 lines), the template (`demo/card_tpl.html`), the styles (`demo/card.css`) and the texts (`demo/locales/`: the app's words, `intro/` its heading and `help/` its instructions, in 29 languages).
+
 ## The template engine
 
 `shared/tpl.js` makes the apps' markup the same way in the browser as the site does on its server: `{{value}}` placeholders, `{list}` lists, states (`data-ol-states`), and templates that build on other ones (`<template data-extends="…">`). A page can give any block itself: a `<template data-block="name">` in the page wins over the app's.
@@ -139,9 +152,13 @@ The apps' icons are in `icons/` (`icons/<app>.svg`).
 | [bootstrap-icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT |
 | [dejavu-fonts-ttf](https://dejavu-fonts.github.io/) | 2.37.3 | Bitstream-Vera |
 | [Google Fonts](https://fonts.google.com/) |  | OFL-1.1 (each font its own) |
-| [harfbuzzjs](https://www.npmjs.com/package/harfbuzzjs) |  | ? |
+| [harfbuzzjs](https://harfbuzz.github.io/harfbuzzjs) | 1.6.4 | MIT |
 | [imagetracerjs](https://github.com/jankovicsandras/imagetracerjs#readme) | 1.2.6 | Unlicense |
 | [jspdf](https://github.com/parallax/jsPDF) | 4.2.1 | MIT |
+
+## Contributing
+
+Bug reports, ideas and better translations are welcome: see [CONTRIBUTING.md](https://github.com/OpenLibsDev/app-kit/blob/main/CONTRIBUTING.md). A security problem: please report it privately, as [SECURITY.md](https://github.com/OpenLibsDev/app-kit/blob/main/SECURITY.md) says.
 
 ## License
 

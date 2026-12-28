@@ -1,0 +1,12 @@
+{
+ "defaultText": "Salut!",
+ "secText": "Text",
+ "lblText": "Textul felicitării",
+ "lblSize": "Mărime",
+ "secLook": "Aspect",
+ "lblStyle": "Fundal",
+ "stylePlain": "Uniform",
+ "styleGradient": "Degradeu",
+ "lblBg": "Culoarea felicitării",
+ "lblColor": "Culoarea textului"
+}

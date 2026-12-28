@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Pour commencer",
+   "Saisissez le texte de la carte, puis choisissez sa taille, ses couleurs et son fond. La carte change pendant que vous tapez."
+  ],
+  [
+   "Annuler et le projet",
+   "Ctrl+Z annule une modification, Ctrl+Y la rétablit. « Exporter » enregistre la carte dans un fichier de projet et « Importer » le rouvre. Le navigateur garde aussi votre travail de lui-même : « Restaurer le travail non enregistré » le ramène."
+  ],
+  [
+   "Fait avec App-Kit",
+   "Cette application n'écrit que la carte. La barre d'outils, annuler, « Exporter » et « Importer », le « Journal », ces instructions, les 29 langues et les deux thèmes viennent d'App-Kit."
+  ]
+ ]
+}

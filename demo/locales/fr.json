@@ -1,0 +1,12 @@
+{
+ "defaultText": "Bonjour !",
+ "secText": "Texte",
+ "lblText": "Texte de la carte",
+ "lblSize": "Taille",
+ "secLook": "Apparence",
+ "lblStyle": "Fond",
+ "stylePlain": "Uni",
+ "styleGradient": "Dégradé",
+ "lblBg": "Couleur de la carte",
+ "lblColor": "Couleur du texte"
+}

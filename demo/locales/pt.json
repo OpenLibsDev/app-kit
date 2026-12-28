@@ -1,0 +1,12 @@
+{
+ "defaultText": "Olá!",
+ "secText": "Texto",
+ "lblText": "Texto do cartão",
+ "lblSize": "Tamanho",
+ "secLook": "Aspeto",
+ "lblStyle": "Fundo",
+ "stylePlain": "Liso",
+ "styleGradient": "Gradiente",
+ "lblBg": "Cor do cartão",
+ "lblColor": "Cor do texto"
+}

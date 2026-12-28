@@ -1,0 +1,16 @@
+/* card.css - the demo's own styles: the card on its stage. App-Kit's frame, the cards and the settings are styled by
+   App-Kit (src/shared/layout.css). The text size is in pixels of a card 520 px wide, and grows and shrinks with the card. */
+.card-stage {
+  container-type: inline-size;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 320px; padding: clamp(.75rem, 4cqw, 2rem);
+  background: var(--bs-tertiary-bg);
+}
+.card-out {
+  width: min(100%, 520px); aspect-ratio: 3 / 2; border-radius: 1.25rem;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 1.25rem 1.5rem; overflow: hidden;
+  font-size: min(calc(var(--card-size, 56) * 1px), calc(var(--card-size, 56) * 100cqw / 560));
+  font-weight: 700; line-height: 1.15; white-space: pre-wrap; overflow-wrap: anywhere;
+  box-shadow: 0 .75rem 2rem rgba(0, 0, 0, .18);
+}

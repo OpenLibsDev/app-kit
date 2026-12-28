@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Primeros pasos",
+   "Escriba el texto de la tarjeta y luego elija su tamaño, colores y fondo. La tarjeta cambia mientras escribe."
+  ],
+  [
+   "Deshacer y el proyecto",
+   "Ctrl+Z deshace un cambio y Ctrl+Y lo rehace. «Exportar» guarda la tarjeta en un archivo de proyecto e «Importar» lo vuelve a abrir. El navegador también guarda su trabajo por sí solo: «Restaurar el trabajo no guardado» lo recupera."
+  ],
+  [
+   "Hecho con App-Kit",
+   "Esta aplicación solo escribe la tarjeta. La barra de herramientas, deshacer, «Exportar» e «Importar», el «Registro», estas instrucciones, los 29 idiomas y los dos temas vienen de App-Kit."
+  ]
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "defaultText": "Hello!",
+ "secText": "Text",
+ "lblText": "Text of the card",
+ "lblSize": "Size",
+ "secLook": "Look",
+ "lblStyle": "Background",
+ "stylePlain": "Plain",
+ "styleGradient": "Gradient",
+ "lblBg": "Card color",
+ "lblColor": "Text color"
+}

@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Primii pași",
+   "Scrieți textul felicitării, apoi alegeți mărimea, culorile și fundalul. Felicitarea se schimbă în timp ce scrieți."
+  ],
+  [
+   "Anularea și proiectul",
+   "Ctrl+Z anulează o modificare, Ctrl+Y o reface. „Exportă” salvează felicitarea într-un fișier de proiect, iar „Importă” îl deschide din nou. Browserul vă păstrează și singur munca: „Restaurează lucrul nesalvat” o aduce înapoi."
+  ],
+  [
+   "Făcut cu App-Kit",
+   "Această aplicație scrie doar felicitarea. Bara de instrumente, anularea, „Exportă” și „Importă”, „Jurnal”, aceste instrucțiuni, cele 29 de limbi și cele două teme vin din App-Kit."
+  ]
+ ]
+}

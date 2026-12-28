@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Hasteko",
+   "Idatzi txartelaren testua, eta gero aukeratu tamaina, koloreak eta atzealdea. Txartela idatzi ahala aldatzen da."
+  ],
+  [
+   "Desegin eta proiektua",
+   "Ctrl+Z-k aldaketa bat desegiten du, eta Ctrl+Y-k berriro egiten du. «Esportatu»-k txartela proiektu-fitxategi batean gordetzen du, eta «Inportatu»-k berriro irekitzen du. Nabigatzaileak ere gordetzen du zure lana bere kabuz: «Leheneratu gorde gabeko lana»-k itzultzen du."
+  ],
+  [
+   "App-Kit-ekin egina",
+   "Aplikazio honek txartela bakarrik idazten du. Tresna-barra, desegitea, «Esportatu» eta «Inportatu», «Egunkaria», jarraibide hauek, 29 hizkuntzak eta bi gaiak App-Kit-etik datoz."
+  ]
+ ]
+}

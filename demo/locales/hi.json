@@ -1,0 +1,12 @@
+{
+ "defaultText": "नमस्ते!",
+ "secText": "टेक्स्ट",
+ "lblText": "कार्ड का टेक्स्ट",
+ "lblSize": "आकार",
+ "secLook": "रूप",
+ "lblStyle": "पृष्ठभूमि",
+ "stylePlain": "एक रंग",
+ "styleGradient": "ग्रेडिएंट",
+ "lblBg": "कार्ड का रंग",
+ "lblColor": "टेक्स्ट का रंग"
+}

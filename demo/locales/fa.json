@@ -1,0 +1,12 @@
+{
+ "defaultText": "سلام!",
+ "secText": "متن",
+ "lblText": "متن کارت",
+ "lblSize": "اندازه",
+ "secLook": "ظاهر",
+ "lblStyle": "پس‌زمینه",
+ "stylePlain": "یک‌رنگ",
+ "styleGradient": "گرادیان",
+ "lblBg": "رنگ کارت",
+ "lblColor": "رنگ متن"
+}

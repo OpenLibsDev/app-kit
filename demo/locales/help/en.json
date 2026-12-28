@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Getting started",
+   "Type the text of the card, then choose its size, colors and background. The card changes as you type."
+  ],
+  [
+   "Undo and the project",
+   "Ctrl+Z undoes a change, Ctrl+Y brings it back. “Export” saves the card as a project file and “Import” opens it again. The browser also keeps your work by itself: “Restore unsaved work” brings it back."
+  ],
+  [
+   "Made with App-Kit",
+   "This app writes only the card. The toolbar, undo, “Export” and “Import”, the “Journal”, these instructions, the 29 languages and the two themes come from App-Kit."
+  ]
+ ]
+}

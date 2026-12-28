@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Első lépések",
+   "Írja be a kártya szövegét, majd válassza ki a méretét, a színeit és a hátterét. A kártya gépelés közben változik."
+  ],
+  [
+   "Visszavonás és a projekt",
+   "A Ctrl+Z visszavon egy módosítást, a Ctrl+Y visszahozza. Az „Exportálás” projektfájlba menti a kártyát, az „Importálás” újra megnyitja. A böngésző magától is megőrzi a munkáját: a „Nem mentett munka visszaállítása” visszahozza."
+  ],
+  [
+   "App-Kittel készült",
+   "Ez az alkalmazás csak a kártyát írja. Az eszköztár, a visszavonás, az „Exportálás” és az „Importálás”, a „Napló”, ez az útmutató, a 29 nyelv és a két téma az App-Kitből jön."
+  ]
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Fyrstu skrefin",
+   "Sláðu inn texta kortsins og veldu svo stærð, liti og bakgrunn. Kortið breytist á meðan þú skrifar."
+  ],
+  [
+   "Afturkalla og verkefnið",
+   "Ctrl+Z afturkallar breytingu og Ctrl+Y endurgerir hana. „Flytja út“ vistar kortið í verkefnaskrá og „Flytja inn“ opnar hana aftur. Vafrinn geymir líka vinnuna þína sjálfur: „Endurheimta óvistaða vinnu“ sækir hana aftur."
+  ],
+  [
+   "Gert með App-Kit",
+   "Þetta forrit skrifar aðeins kortið. Tækjastikan, afturköllun, „Flytja út“ og „Flytja inn“, „Annáll“, þessar leiðbeiningar, 29 tungumálin og þemun tvö koma frá App-Kit."
+  ]
+ ]
+}

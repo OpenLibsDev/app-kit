@@ -1,0 +1,16 @@
+{
+ "sections": [
+  [
+   "Začínáme",
+   "Napište text přání a pak zvolte jeho velikost, barvy a pozadí. Přání se mění už během psaní."
+  ],
+  [
+   "Zpět a projekt",
+   "Ctrl+Z vrátí změnu zpět, Ctrl+Y ji provede znovu. „Export“ uloží přání do souboru projektu, „Import“ ho znovu otevře. Prohlížeč vaši práci ukládá i sám: „Obnovit neuloženou práci“ ji vrátí."
+  ],
+  [
+   "Vytvořeno s App-Kitem",
+   "Tato aplikace píše jen přání. Panel nástrojů, zpět, „Export“ a „Import“, „Deník“, tento návod, 29 jazyků a dva motivy pocházejí z App-Kitu."
+  ]
+ ]
+}

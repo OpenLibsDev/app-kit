@@ -1,0 +1,12 @@
+{
+ "defaultText": "Cześć!",
+ "secText": "Tekst",
+ "lblText": "Tekst kartki",
+ "lblSize": "Rozmiar",
+ "secLook": "Wygląd",
+ "lblStyle": "Tło",
+ "stylePlain": "Jednolite",
+ "styleGradient": "Gradient",
+ "lblBg": "Kolor kartki",
+ "lblColor": "Kolor tekstu"
+}

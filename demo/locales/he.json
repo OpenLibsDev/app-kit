@@ -1,0 +1,12 @@
+{
+ "defaultText": "שלום!",
+ "secText": "טקסט",
+ "lblText": "הטקסט של הכרטיס",
+ "lblSize": "גודל",
+ "secLook": "מראה",
+ "lblStyle": "רקע",
+ "stylePlain": "חלק",
+ "styleGradient": "מעבר צבעים",
+ "lblBg": "צבע הכרטיס",
+ "lblColor": "צבע הטקסט"
+}

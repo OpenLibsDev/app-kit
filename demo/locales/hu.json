@@ -1,0 +1,12 @@
+{
+ "defaultText": "Szia!",
+ "secText": "Szöveg",
+ "lblText": "A kártya szövege",
+ "lblSize": "Méret",
+ "secLook": "Megjelenés",
+ "lblStyle": "Háttér",
+ "stylePlain": "Egyszínű",
+ "styleGradient": "Színátmenet",
+ "lblBg": "A kártya színe",
+ "lblColor": "A szöveg színe"
+}

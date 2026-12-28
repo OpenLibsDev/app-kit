@@ -1,0 +1,12 @@
+{
+ "defaultText": "Halo!",
+ "secText": "Teks",
+ "lblText": "Teks kartu",
+ "lblSize": "Ukuran",
+ "secLook": "Tampilan",
+ "lblStyle": "Latar",
+ "stylePlain": "Polos",
+ "styleGradient": "Gradien",
+ "lblBg": "Warna kartu",
+ "lblColor": "Warna teks"
+}

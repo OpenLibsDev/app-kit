@@ -1,0 +1,47 @@
+<!--
+  card_tpl.html - the template of the App-Kit demo: its two blocks, "result" and "settings", which go into App-Kit's frame
+  (src/app-kit/app-kit_tpl.html: the title bar, the toolbar, the heading, the "Settings" and "Result" cards, the windows).
+  Texts: data-i18n keys of locales/<lang>.json. A block of the same name in the page replaces the block here.
+-->
+
+<template data-block="result">
+  <div class="card-stage rounded-3">
+    <div id="cardOut" class="card-out" role="img"></div>
+  </div>
+</template>
+
+<template data-block="settings">
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-fonts" aria-hidden="true"></i><span data-i18n="secText">Text</span></summary>
+    <div class="ol-sec-body">
+      <label class="form-label small mb-1" for="cardText" data-i18n="lblText">Text of the card</label>
+      <textarea class="form-control mb-3" id="cardText" rows="3"></textarea>
+      <label class="form-label small mb-1 d-flex justify-content-between gap-2" for="cardSize">
+        <span data-i18n="lblSize">Size</span><output id="cardSizeOut" class="text-secondary" for="cardSize"></output>
+      </label>
+      <input type="range" class="form-range" id="cardSize" min="16" max="96" step="1">
+    </div>
+  </details>
+  <details class="ol-sec" open>
+    <summary><i class="bi bi-palette" aria-hidden="true"></i><span data-i18n="secLook">Look</span></summary>
+    <div class="ol-sec-body">
+      <div class="small mb-1" id="cardStyleLabel" data-i18n="lblStyle">Background</div>
+      <div class="btn-group w-100 mb-3" role="group" aria-labelledby="cardStyleLabel">
+        <input type="radio" class="btn-check" name="cardStyle" id="cardPlain" value="plain" autocomplete="off">
+        <label class="btn btn-outline-primary" for="cardPlain" data-i18n="stylePlain">Plain</label>
+        <input type="radio" class="btn-check" name="cardStyle" id="cardGradient" value="gradient" autocomplete="off">
+        <label class="btn btn-outline-primary" for="cardGradient" data-i18n="styleGradient">Gradient</label>
+      </div>
+      <div class="d-flex flex-wrap gap-3">
+        <div>
+          <label class="form-label small mb-1 d-block" for="cardBg" data-i18n="lblBg">Card color</label>
+          <input type="color" class="form-control form-control-color" id="cardBg">
+        </div>
+        <div>
+          <label class="form-label small mb-1 d-block" for="cardColor" data-i18n="lblColor">Text color</label>
+          <input type="color" class="form-control form-control-color" id="cardColor">
+        </div>
+      </div>
+    </div>
+  </details>
+</template>

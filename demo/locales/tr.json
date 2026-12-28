@@ -1,0 +1,12 @@
+{
+ "defaultText": "Merhaba!",
+ "secText": "Metin",
+ "lblText": "Kartın metni",
+ "lblSize": "Boyut",
+ "secLook": "Görünüm",
+ "lblStyle": "Arka plan",
+ "stylePlain": "Düz",
+ "styleGradient": "Degrade",
+ "lblBg": "Kart rengi",
+ "lblColor": "Metin rengi"
+}

@@ -1,0 +1,12 @@
+{
+ "defaultText": "안녕하세요!",
+ "secText": "텍스트",
+ "lblText": "카드 문구",
+ "lblSize": "크기",
+ "secLook": "모양",
+ "lblStyle": "배경",
+ "stylePlain": "단색",
+ "styleGradient": "그라데이션",
+ "lblBg": "카드 색",
+ "lblColor": "글자 색"
+}

@@ -1,0 +1,12 @@
+{
+ "defaultText": "Ahoj!",
+ "secText": "Text",
+ "lblText": "Text přání",
+ "lblSize": "Velikost",
+ "secLook": "Vzhled",
+ "lblStyle": "Pozadí",
+ "stylePlain": "Jednobarevné",
+ "styleGradient": "Přechod",
+ "lblBg": "Barva přání",
+ "lblColor": "Barva textu"
+}

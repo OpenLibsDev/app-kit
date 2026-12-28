@@ -1,0 +1,12 @@
+{
+ "defaultText": "Kaixo!",
+ "secText": "Testua",
+ "lblText": "Txartelaren testua",
+ "lblSize": "Tamaina",
+ "secLook": "Itxura",
+ "lblStyle": "Atzealdea",
+ "stylePlain": "Kolore bakarra",
+ "styleGradient": "Gradientea",
+ "lblBg": "Txartelaren kolorea",
+ "lblColor": "Testuaren kolorea"
+}

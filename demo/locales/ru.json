@@ -1,0 +1,12 @@
+{
+ "defaultText": "Привет!",
+ "secText": "Текст",
+ "lblText": "Текст открытки",
+ "lblSize": "Размер",
+ "secLook": "Вид",
+ "lblStyle": "Фон",
+ "stylePlain": "Однотонный",
+ "styleGradient": "Градиент",
+ "lblBg": "Цвет открытки",
+ "lblColor": "Цвет текста"
+}

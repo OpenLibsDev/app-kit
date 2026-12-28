@@ -18,6 +18,7 @@
   "files": [
     "src",
     "icons",
+    "demo",
     "index.d.ts",
     "README.md",
     "CHANGELOG.md",
@@ -28,14 +29,18 @@
   },
   "keywords": [
     "openlibs",
-    "app-kit",
-    "bootstrap",
-    "esm",
     "browser",
-    "template",
-    "i18n",
+    "esm",
+    "app-framework",
+    "ui-framework",
+    "web-app",
+    "template-engine",
     "undo-redo",
-    "rtl"
+    "autosave",
+    "dark-mode",
+    "rtl",
+    "i18n",
+    "bootstrap"
   ],
   "license": "MIT",
   "author": {

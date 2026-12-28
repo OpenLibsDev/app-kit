@@ -1,0 +1,12 @@
+{
+ "defaultText": "Ciao!",
+ "secText": "Testo",
+ "lblText": "Testo del biglietto",
+ "lblSize": "Dimensione",
+ "secLook": "Aspetto",
+ "lblStyle": "Sfondo",
+ "stylePlain": "Tinta unita",
+ "styleGradient": "Sfumatura",
+ "lblBg": "Colore del biglietto",
+ "lblColor": "Colore del testo"
+}
