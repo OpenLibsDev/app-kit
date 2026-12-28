@@ -436,12 +436,15 @@ function wireStacks() {
         if (g.scrollWidth > g.clientWidth + 1) g.classList.add("ol-stack");
     };
     const sizes = new ResizeObserver(function (list) {
+        const now = [];
         list.forEach(function (e) {
             const w = Math.round(e.contentRect.width);
             if (widths.get(e.target) === w) return;   // only its height changed (it was stacked or unstacked)
             widths.set(e.target, w);
-            fit(e.target);
+            now.push(e.target);
         });
+        // in the next frame: a row that changes its height inside this callback makes the browser report a loop
+        if (now.length) requestAnimationFrame(function () { now.forEach(fit); });
     });
     const words = typeof MutationObserver === "function" ? new MutationObserver(function (list) {
         const done = new Set();
