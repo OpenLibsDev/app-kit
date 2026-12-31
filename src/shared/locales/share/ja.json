@@ -29,6 +29,7 @@
  "go.invoice-generator": "請求書を作成",
  "go.text-to-speech": "テキストを聞く",
  "go.qr-code-scanner": "コードをスキャン",
+ "go.document-scanner": "書類をスキャン",
  "slot.open": "開く",
  "slot.background": "背景",
  "slot.logo": "ロゴ",

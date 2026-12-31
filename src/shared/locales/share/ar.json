@@ -29,6 +29,7 @@
  "go.invoice-generator": "إعداد فاتورة",
  "go.text-to-speech": "استمع إلى نص",
  "go.qr-code-scanner": "امسح رمزًا",
+ "go.document-scanner": "امسح مستندًا",
  "slot.open": "فتح",
  "slot.background": "الخلفية",
  "slot.logo": "الشعار",

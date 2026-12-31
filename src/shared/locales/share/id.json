@@ -29,6 +29,7 @@
  "go.invoice-generator": "Buat faktur",
  "go.text-to-speech": "Dengarkan teks",
  "go.qr-code-scanner": "Pindai kode",
+ "go.document-scanner": "Pindai dokumen",
  "slot.open": "Buka",
  "slot.background": "Latar belakang",
  "slot.logo": "Logo",

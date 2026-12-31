@@ -29,6 +29,7 @@
  "go.invoice-generator": "Gera reikning",
  "go.text-to-speech": "Hlusta á texta",
  "go.qr-code-scanner": "Skanna kóða",
+ "go.document-scanner": "Skanna skjal",
  "slot.open": "Opna",
  "slot.background": "Bakgrunnur",
  "slot.logo": "Merki",

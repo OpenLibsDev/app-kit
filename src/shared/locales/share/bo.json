@@ -29,6 +29,7 @@
  "go.invoice-generator": "འཛིན་ཤོག་བཟོ",
  "go.text-to-speech": "ཡི་གེ་ཉོན།",
  "go.qr-code-scanner": "ཨང་རྟགས་བཤེར།",
+ "go.document-scanner": "ཡིག་ཆ་བཤེར།",
  "slot.open": "ཁ་ཕྱེ",
  "slot.background": "རྒྱབ་ལྗོངས",
  "slot.logo": "མཚོན་རྟགས",

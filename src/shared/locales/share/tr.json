@@ -29,6 +29,7 @@
  "go.invoice-generator": "Fatura hazırla",
  "go.text-to-speech": "Bir metni dinle",
  "go.qr-code-scanner": "Kod tara",
+ "go.document-scanner": "Belge tara",
  "slot.open": "Aç",
  "slot.background": "Arka plan",
  "slot.logo": "Logo",

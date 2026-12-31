@@ -29,6 +29,7 @@
  "go.invoice-generator": "הפקת חשבונית",
  "go.text-to-speech": "האזנה לטקסט",
  "go.qr-code-scanner": "סריקת קוד",
+ "go.document-scanner": "סריקת מסמך",
  "slot.open": "פתיחה",
  "slot.background": "רקע",
  "slot.logo": "לוגו",

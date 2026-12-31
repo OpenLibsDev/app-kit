@@ -29,6 +29,7 @@
  "go.invoice-generator": "Számla készítése",
  "go.text-to-speech": "Szöveg meghallgatása",
  "go.qr-code-scanner": "Kód beolvasása",
+ "go.document-scanner": "Dokumentum szkennelése",
  "slot.open": "Megnyitás",
  "slot.background": "Háttér",
  "slot.logo": "Logó",

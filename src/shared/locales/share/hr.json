@@ -29,6 +29,7 @@
  "go.invoice-generator": "Izradi račun",
  "go.text-to-speech": "Poslušaj tekst",
  "go.qr-code-scanner": "Skeniraj kod",
+ "go.document-scanner": "Skeniraj dokument",
  "slot.open": "Otvori",
  "slot.background": "Pozadina",
  "slot.logo": "Logotip",

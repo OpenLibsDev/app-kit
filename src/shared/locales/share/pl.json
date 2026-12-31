@@ -29,6 +29,7 @@
  "go.invoice-generator": "Wystaw fakturę",
  "go.text-to-speech": "Posłuchaj tekstu",
  "go.qr-code-scanner": "Zeskanuj kod",
+ "go.document-scanner": "Zeskanuj dokument",
  "slot.open": "Otwórz",
  "slot.background": "Tło",
  "slot.logo": "Logo",

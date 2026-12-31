@@ -29,6 +29,7 @@
  "go.invoice-generator": "Vystavit fakturu",
  "go.text-to-speech": "Poslechnout text",
  "go.qr-code-scanner": "Naskenovat kód",
+ "go.document-scanner": "Naskenovat dokument",
  "slot.open": "Otevřít",
  "slot.background": "Pozadí",
  "slot.logo": "Logo",

@@ -57,7 +57,10 @@ function clearWork(key) {
      opts.skipUntilChanged - for pages whose empty state is data too (a default
                   chart, an empty artboard): do not write until the state
                   differs from the one at page load. Otherwise just opening the
-                  page would overwrite work the user has not restored yet. */
+                  page would overwrite work the user has not restored yet.
+     opts.startEmpty - collect() gives null while there is no work yet (no
+                  pages, an empty queue): the first work after that is a
+                  change, and it is saved. */
 function createAutosave(key, collect, opts) {
     opts = opts || {};
     const delay = opts.delay || 1500;
@@ -68,7 +71,9 @@ function createAutosave(key, collect, opts) {
     if (opts.skipUntilChanged) {
         try {
             Promise.resolve(collect()).then(function (data) {
-                if (!hasBaseline && data != null) { baseline = fingerprint(data); hasBaseline = true; }
+                if (hasBaseline) return;
+                if (data != null) { baseline = fingerprint(data); hasBaseline = true; }
+                else if (opts.startEmpty) { baseline = null; hasBaseline = true; }
             }).catch(function () {});
         } catch (e) { /* the page is not ready yet; the first state from run() becomes the baseline */ }
     }

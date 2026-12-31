@@ -35,7 +35,7 @@
  *   app.translate(el)  // the data-i18n* texts of a part of the page
  *   app.canRead()      // whether the browser can speak; app.readAloud(button, { blocks: () => [{ text, el }], lang, from,
  *                      //   onBlock, onEnd, message }) makes the button read them aloud (shared/read-aloud.js, App-Kit's texts)
- * Options also: ownKeys: ["KeyO"] (shortcut keys the app handles itself), work: { get, restore(saved) } (the autosave keeps more than the state, e.g. uploaded files), beforeUndo() (flush a change still waiting to become an undo step), keys: { undo, redo, nothingUndo,
+ * Options also: ownKeys: ["KeyO"] (shortcut keys the app handles itself), work: { get, restore(saved), startEmpty } (the autosave keeps more than the state, e.g. uploaded files; startEmpty: get() gives null while there is no work, and the first work is saved), beforeUndo() (flush a change still waiting to become an undo step), keys: { undo, redo, nothingUndo,
  * nothingRedo, exported, imported, importError } (the app's own text keys for these journal lines).
  *
  * Page markup it uses (the same ids in every app): #undoBtn #redoBtn #exportBtn #importBtn #journalBtn #helpBtn,
@@ -829,7 +829,7 @@ export async function createApp(opts) {
     if (F.autosave && (o.state || o.work)) {
         // what is kept in the browser: the state, or more when the app gives work: { get, restore } (e.g. uploaded files)
         const getWork = o.work && o.work.get ? o.work.get : function () { return { state: o.state.get() }; };
-        autosave = createAutosave(o.slug, getWork, { skipUntilChanged: true });
+        autosave = createAutosave(o.slug, getWork, { skipUntilChanged: true, startEmpty: !!(o.work && o.work.startEmpty) });
         if ($("restoreWork")) wireRestore({ button: $("restoreWork"), info: $("restoreWorkInfo"), key: o.slug,
             legacy: o.work && o.work.legacy,     // an older place the app kept its work in (optional)
             apply: async function (saved) {

@@ -29,6 +29,7 @@
  "go.invoice-generator": "Rechnung erstellen",
  "go.text-to-speech": "Text anhören",
  "go.qr-code-scanner": "Code scannen",
+ "go.document-scanner": "Dokument scannen",
  "slot.open": "Öffnen",
  "slot.background": "Hintergrund",
  "slot.logo": "Logo",

@@ -29,6 +29,7 @@
  "go.invoice-generator": "Egin faktura",
  "go.text-to-speech": "Entzun testu bat",
  "go.qr-code-scanner": "Kode bat eskaneatu",
+ "go.document-scanner": "Dokumentu bat eskaneatu",
  "slot.open": "Ireki",
  "slot.background": "Atzeko planoa",
  "slot.logo": "Logotipoa",
