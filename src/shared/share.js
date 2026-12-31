@@ -64,11 +64,12 @@ const SLOTS = {
     "font-forge":        [{ id: "font", kinds: ["font"], font: "#ffTextFont" }, { id: "text", kinds: ["text"], text: "#ffTextFont .tf-text" }],
     "health-calculator": [{ id: "font", kinds: ["font"], font: "#cardTextFont" }],
     "text-to-speech":    [{ id: "open", kinds: ["text", "pdf"], input: "#ttsFile" }],
+    "qr-code-scanner":   [{ id: "open", kinds: ["image", "pdf"], input: "#fileInput" }],
     "share":             [{ id: "open", kinds: ["image", "pdf", "video", "audio", "font", "table", "text"] }],
 };
 /* the order of the apps in the window (the Share app last: it takes any file) */
 const ORDER = ["image-editor", "image-converter", "image-forge", "pdf-editor", "logo-maker", "favicon-generator", "qr-code-generator",
-    "barcode-generator", "chart-maker", "diagram-editor", "schematic-editor", "invoice-generator", "video-editor", "audio-editor",
+    "barcode-generator", "qr-code-scanner", "chart-maker", "diagram-editor", "schematic-editor", "invoice-generator", "video-editor", "audio-editor",
     "font-forge", "health-calculator", "text-to-speech", "share"];
 const EXT = {
     image: /\.(png|jpe?g|webp|gif|avif|bmp|svg|ico|tiff?|heic|heif|jxl)$/i,

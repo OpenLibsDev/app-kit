@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "分享文字",
  "go.invoice-generator": "開立發票",
+ "go.text-to-speech": "收聽文字",
+ "go.qr-code-scanner": "掃碼",
  "slot.open": "開啟",
  "slot.background": "背景",
  "slot.logo": "標誌",

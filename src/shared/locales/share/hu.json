@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "Szöveg megosztása",
  "go.invoice-generator": "Számla készítése",
+ "go.text-to-speech": "Szöveg meghallgatása",
+ "go.qr-code-scanner": "Kód beolvasása",
  "slot.open": "Megnyitás",
  "slot.background": "Háttér",
  "slot.logo": "Logó",

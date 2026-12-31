@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "Partekatu testua",
  "go.invoice-generator": "Egin faktura",
+ "go.text-to-speech": "Entzun testu bat",
+ "go.qr-code-scanner": "Kode bat eskaneatu",
  "slot.open": "Ireki",
  "slot.background": "Atzeko planoa",
  "slot.logo": "Logotipoa",

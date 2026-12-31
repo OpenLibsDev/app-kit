@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "テキストを共有",
  "go.invoice-generator": "請求書を作成",
+ "go.text-to-speech": "テキストを聞く",
+ "go.qr-code-scanner": "コードをスキャン",
  "slot.open": "開く",
  "slot.background": "背景",
  "slot.logo": "ロゴ",

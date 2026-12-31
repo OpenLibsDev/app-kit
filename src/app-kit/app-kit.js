@@ -406,7 +406,7 @@ function wireLines() {
 }
 /* A row of joined choices across the width (.btn-group.w-100) whose words do not fit on one line, even with the smaller
    buttons of layout.css (a phone with the browser's bar at its side, a language with long words: "Persegi / Membulat /
-   Lingkaran" in 162 points), shows its choices one under another, still joined (layout.css: .ol-stack). It is measured
+   Lingkaran" in 162 points, "□ Квадрат / ▢ Скруглённый / ○ Круг" on a phone: its words are whole there, layout.css), shows its choices one under another, still joined (layout.css: .ol-stack). It is measured
    again when its width changes and when its words do (another language); a row that comes later (a block an app mounts
    itself: the font picker of shared/text-font.js) is watched too. */
 function wireStacks() {
@@ -878,7 +878,7 @@ export async function createApp(opts) {
 }
 
 /** App-Kit's own version (the package @openlibsdev/app-kit) */
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 
 export default { createApp, mountApp, createJournal, Journal, VERSION };
 export { mountApp, createJournal, Journal };

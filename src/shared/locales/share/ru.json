@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "Поделиться текстом",
  "go.invoice-generator": "Оформить счёт",
+ "go.text-to-speech": "Послушать текст",
+ "go.qr-code-scanner": "Сканировать код",
  "slot.open": "Открыть",
  "slot.background": "Фон",
  "slot.logo": "Логотип",

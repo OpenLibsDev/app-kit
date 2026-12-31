@@ -98,6 +98,13 @@ html[dir="rtl"] .list-group { padding-right: 0; }
 /* Nothing sticks out of a button: a word longer than its button (a narrow window of the OS, large text) breaks inside it.
    break-word changes no button's width; in a button of an icon over its text the text is no wider than the button. */
 body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a German heading) breaks rather than widen the page */
+/* Korean ends a line between words, at a space, as Korean books do; not between any two syllables ("카메라로" stays whole).
+   A word longer than its line still breaks (break-word above). */
+:lang(ko) { word-break: keep-all; }
+/* in a table that scrolls sideways a word is not cut: a long name ("Bitstream-Vera") widens its column, the table scrolls */
+.table-responsive :is(td, th) { overflow-wrap: normal; }
+/* code is never hyphenated, also inside a heading or a button that is: a hyphen would read as part of the name */
+:is(code, kbd, samp) { -webkit-hyphens: none; hyphens: none; }
 /* on a phone or in a narrow window of the OS such a word is first hyphenated, where the browser knows the language
    ("Перену-меровать", "Geschwin-digkeit"): it breaks without a hyphen only where it does not */
 @media (max-width: 575.98px) { .btn { -webkit-hyphens: auto; hyphens: auto; } }
@@ -119,6 +126,11 @@ body, .btn { overflow-wrap: break-word; }   /* and anywhere: a long word (a Germ
 /* such a row whose words do not fit on one line even so (app-kit.js wireStacks: "Persegi / Membulat / Lingkaran" on a screen
    of 220 points) shows its choices one under another, still joined, as .btn-group-vertical does */
 .btn-group.w-100.ol-stack { flex-direction: column; }
+/* in a row that is not stacked a word stays whole, it is not hyphenated, and the picture of a choice stays on the line of its
+   first word ("□ Квадрат", not "□" over "Квадрат"): a row whose words do not fit so is stacked. A stacked choice is as wide
+   as the row: only a word longer than that is hyphenated there (the rule for a phone above). */
+.btn-group.w-100:not(.ol-stack) > .btn { -webkit-hyphens: manual; hyphens: manual; }
+.btn-group.w-100 > .btn:not(.d-inline-flex) > .bi::before { display: inline; }
 .btn-group.w-100.ol-stack > .btn { width: 100%; margin-left: 0 !important; border-radius: 0 !important; }
 .btn-group.w-100.ol-stack > .btn ~ .btn { margin-top: calc(-1 * var(--bs-border-width)); }
 .btn-group.w-100.ol-stack > .btn:first-of-type { border-top-left-radius: var(--bs-btn-border-radius) !important; border-top-right-radius: var(--bs-btn-border-radius) !important; }

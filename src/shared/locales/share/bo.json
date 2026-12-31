@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "ཡི་གེ་མཉམ་སྤྱོད",
  "go.invoice-generator": "འཛིན་ཤོག་བཟོ",
+ "go.text-to-speech": "ཡི་གེ་ཉོན།",
+ "go.qr-code-scanner": "ཨང་རྟགས་བཤེར།",
  "slot.open": "ཁ་ཕྱེ",
  "slot.background": "རྒྱབ་ལྗོངས",
  "slot.logo": "མཚོན་རྟགས",

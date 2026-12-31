@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "텍스트 공유",
  "go.invoice-generator": "청구서 만들기",
+ "go.text-to-speech": "텍스트 듣기",
+ "go.qr-code-scanner": "코드 스캔하기",
  "slot.open": "열기",
  "slot.background": "배경",
  "slot.logo": "로고",

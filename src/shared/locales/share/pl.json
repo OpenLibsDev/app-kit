@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "Udostępnij tekst",
  "go.invoice-generator": "Wystaw fakturę",
+ "go.text-to-speech": "Posłuchaj tekstu",
+ "go.qr-code-scanner": "Zeskanuj kod",
  "slot.open": "Otwórz",
  "slot.background": "Tło",
  "slot.logo": "Logo",

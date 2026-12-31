@@ -1,6 +1,6 @@
 {
   "name": "@openlibsdev/app-kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The frame every OpenLibs app is built in: toolbar, undo and redo, journal, help, saving and opening projects, autosave, files between apps, 29 languages, light and dark themes, and the HTML template engine of the apps.",
   "type": "module",
   "main": "./src/app-kit/app-kit.js",

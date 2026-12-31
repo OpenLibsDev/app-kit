@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "Ndaj tekstin",
  "go.invoice-generator": "Bëj një faturë",
+ "go.text-to-speech": "Dëgjo një tekst",
+ "go.qr-code-scanner": "Skano një kod",
  "slot.open": "Hap",
  "slot.background": "Sfondi",
  "slot.logo": "Logoja",

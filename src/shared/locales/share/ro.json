@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "Partajează textul",
  "go.invoice-generator": "Fă o factură",
+ "go.text-to-speech": "Ascultați un text",
+ "go.qr-code-scanner": "Scanează un cod",
  "slot.open": "Deschide",
  "slot.background": "Fundal",
  "slot.logo": "Logo",

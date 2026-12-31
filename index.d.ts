@@ -1,4 +1,4 @@
-// Type definitions for @openlibsdev/app-kit 1.0.0: App-Kit, the frame of the OpenLibs apps (src/app-kit/app-kit.js).
+// Type definitions for @openlibsdev/app-kit 1.1.0: App-Kit, the frame of the OpenLibs apps (src/app-kit/app-kit.js).
 // The pieces in src/shared/ have no types of their own: import them as plain ES modules.
 
 /** The running app: App-Kit's object, the same in every OpenLibs app. */

@@ -27,6 +27,8 @@
  "receivedInto": "{name} → {slot}",
  "shareText": "Metni paylaş",
  "go.invoice-generator": "Fatura hazırla",
+ "go.text-to-speech": "Bir metni dinle",
+ "go.qr-code-scanner": "Kod tara",
  "slot.open": "Aç",
  "slot.background": "Arka plan",
  "slot.logo": "Logo",
