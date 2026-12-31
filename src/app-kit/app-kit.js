@@ -878,7 +878,7 @@ export async function createApp(opts) {
 }
 
 /** App-Kit's own version (the package @openlibsdev/app-kit) */
-export const VERSION = "1.1.0";
+export const VERSION = "1.2.0";
 
 export default { createApp, mountApp, createJournal, Journal, VERSION };
 export { mountApp, createJournal, Journal };

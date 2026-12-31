@@ -30,6 +30,7 @@
  "go.text-to-speech": "گوش دادن به متن",
  "go.qr-code-scanner": "اسکن کد",
  "go.document-scanner": "اسکن سند",
+ "go.text-recognition": "استخراج متن",
  "slot.open": "باز کردن",
  "slot.background": "پس‌زمینه",
  "slot.logo": "نشان",

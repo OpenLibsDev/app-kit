@@ -30,6 +30,7 @@
  "go.text-to-speech": "收听文字",
  "go.qr-code-scanner": "扫码",
  "go.document-scanner": "扫描文档",
+ "go.text-recognition": "识别文字",
  "slot.open": "打开",
  "slot.background": "背景",
  "slot.logo": "标志",

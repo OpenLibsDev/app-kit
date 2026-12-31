@@ -14,13 +14,23 @@
 const DB_NAME = "app-autosave";
 const STORE = "work";
 
+/* one connection, opened once and kept: a write asked for while the page closes starts at once */
+let dbOpen = null;
 function openDb() {
-    return new Promise(function (resolve, reject) {
+    if (dbOpen) return dbOpen;
+    dbOpen = new Promise(function (resolve, reject) {
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = function () { req.result.createObjectStore(STORE, { keyPath: "key" }); };
-        req.onsuccess = function () { resolve(req.result); };
-        req.onerror = function () { reject(req.error); };
+        req.onsuccess = function () {
+            const db = req.result;
+            // a newer version of this storage opened in another tab, or the browser closing it: open again next time
+            db.onversionchange = function () { db.close(); dbOpen = null; };
+            db.onclose = function () { dbOpen = null; };
+            resolve(db);
+        };
+        req.onerror = function () { dbOpen = null; reject(req.error); };
     });
+    return dbOpen;
 }
 
 function tx(mode, fn) {
@@ -28,8 +38,9 @@ function tx(mode, fn) {
         return new Promise(function (resolve, reject) {
             const t = db.transaction(STORE, mode);
             const req = fn(t.objectStore(STORE));
-            t.oncomplete = function () { db.close(); resolve(req && req.result); };
-            t.onerror = t.onabort = function () { db.close(); reject(t.error); };
+            t.oncomplete = function () { resolve(req && req.result); };
+            t.onerror = t.onabort = function () { reject(t.error); };
+            if (mode === "readwrite" && t.commit) t.commit();   // written now, not when the page has a moment
         });
     });
 }
@@ -60,7 +71,9 @@ function clearWork(key) {
                   page would overwrite work the user has not restored yet.
      opts.startEmpty - collect() gives null while there is no work yet (no
                   pages, an empty queue): the first work after that is a
-                  change, and it is saved. */
+                  change, and it is saved.
+   A change still waiting is written at once when the page is hidden or
+   closed (another tab, the browser closed, the page reloaded). */
 function createAutosave(key, collect, opts) {
     opts = opts || {};
     const delay = opts.delay || 1500;
@@ -94,9 +107,16 @@ function createAutosave(key, collect, opts) {
         }
     }
 
+    // the page hidden or closed with a change not kept yet: kept now, not lost with the page
+    function now() { if (timer) { clearTimeout(timer); timer = null; run(); } }
+    if (typeof document !== "undefined" && document.addEventListener) {
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") now(); });
+        window.addEventListener("pagehide", now);
+    }
+
     return {
-        touch: function () { clearTimeout(timer); timer = setTimeout(run, delay); },
-        flush: function () { clearTimeout(timer); return run(); }
+        touch: function () { clearTimeout(timer); timer = setTimeout(function () { timer = null; run(); }, delay); },
+        flush: function () { clearTimeout(timer); timer = null; return run(); }
     };
 }
 

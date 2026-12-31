@@ -30,6 +30,7 @@
  "go.text-to-speech": "Hlusta á texta",
  "go.qr-code-scanner": "Skanna kóða",
  "go.document-scanner": "Skanna skjal",
+ "go.text-recognition": "Greina texta",
  "slot.open": "Opna",
  "slot.background": "Bakgrunnur",
  "slot.logo": "Merki",

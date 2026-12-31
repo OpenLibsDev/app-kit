@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- The [Text recognition (OCR)](https://openlibs.dev/en/app/text-recognition/) app: its icon (`icons/text-recognition.svg`) and its place among the apps that pass files to each other (`shared/share.js`): a picture or a PDF can be opened in it, with the words of its button ("Recognize text") in 29 languages.
+- Autosave (`shared/autosave.js`): a change still waiting to be saved is written at once when the page is hidden or closed (another tab, the browser closed, the page reloaded), so the last edit is not lost; one connection to the browser storage is kept open instead of one for each write.
+
 ## 1.1.0
 
 - The [QR code and barcode scanner](https://openlibs.dev/en/app/qr-code-scanner/): its icon (`icons/qr-code-scanner.svg`) and its place among the apps that pass files to each other (`shared/share.js`): a picture or a PDF can be opened in it. The words of the button to the Text to speech app ("Listen to a text"), missing in 1.0.0, in 29 languages.

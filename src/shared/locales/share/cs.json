@@ -30,6 +30,7 @@
  "go.text-to-speech": "Poslechnout text",
  "go.qr-code-scanner": "Naskenovat kód",
  "go.document-scanner": "Naskenovat dokument",
+ "go.text-recognition": "Rozpoznat text",
  "slot.open": "Otevřít",
  "slot.background": "Pozadí",
  "slot.logo": "Logo",

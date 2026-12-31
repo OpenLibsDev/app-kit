@@ -30,6 +30,7 @@
  "go.text-to-speech": "Text anhören",
  "go.qr-code-scanner": "Code scannen",
  "go.document-scanner": "Dokument scannen",
+ "go.text-recognition": "Text erkennen",
  "slot.open": "Öffnen",
  "slot.background": "Hintergrund",
  "slot.logo": "Logo",

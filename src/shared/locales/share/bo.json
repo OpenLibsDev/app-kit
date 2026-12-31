@@ -30,6 +30,7 @@
  "go.text-to-speech": "ཡི་གེ་ཉོན།",
  "go.qr-code-scanner": "ཨང་རྟགས་བཤེར།",
  "go.document-scanner": "ཡིག་ཆ་བཤེར།",
+ "go.text-recognition": "ཡི་གེ་ངོས་འཛིན།",
  "slot.open": "ཁ་ཕྱེ",
  "slot.background": "རྒྱབ་ལྗོངས",
  "slot.logo": "མཚོན་རྟགས",

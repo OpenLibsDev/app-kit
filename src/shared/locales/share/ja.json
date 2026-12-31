@@ -30,6 +30,7 @@
  "go.text-to-speech": "テキストを聞く",
  "go.qr-code-scanner": "コードをスキャン",
  "go.document-scanner": "書類をスキャン",
+ "go.text-recognition": "文字を読み取る",
  "slot.open": "開く",
  "slot.background": "背景",
  "slot.logo": "ロゴ",

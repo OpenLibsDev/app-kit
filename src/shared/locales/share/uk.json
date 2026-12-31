@@ -30,6 +30,7 @@
  "go.text-to-speech": "Послухати текст",
  "go.qr-code-scanner": "Сканувати код",
  "go.document-scanner": "Сканувати документ",
+ "go.text-recognition": "Розпізнати текст",
  "slot.open": "Відкрити",
  "slot.background": "Тло",
  "slot.logo": "Логотип",

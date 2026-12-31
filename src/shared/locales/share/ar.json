@@ -30,6 +30,7 @@
  "go.text-to-speech": "استمع إلى نص",
  "go.qr-code-scanner": "امسح رمزًا",
  "go.document-scanner": "امسح مستندًا",
+ "go.text-recognition": "استخرج النص",
  "slot.open": "فتح",
  "slot.background": "الخلفية",
  "slot.logo": "الشعار",

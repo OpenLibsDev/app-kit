@@ -30,6 +30,7 @@
  "go.text-to-speech": "Poslušaj tekst",
  "go.qr-code-scanner": "Skeniraj kod",
  "go.document-scanner": "Skeniraj dokument",
+ "go.text-recognition": "Izvuci tekst",
  "slot.open": "Otvori",
  "slot.background": "Pozadina",
  "slot.logo": "Logotip",

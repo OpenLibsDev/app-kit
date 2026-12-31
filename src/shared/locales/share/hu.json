@@ -30,6 +30,7 @@
  "go.text-to-speech": "Szöveg meghallgatása",
  "go.qr-code-scanner": "Kód beolvasása",
  "go.document-scanner": "Dokumentum szkennelése",
+ "go.text-recognition": "Szöveg felismerése",
  "slot.open": "Megnyitás",
  "slot.background": "Háttér",
  "slot.logo": "Logó",

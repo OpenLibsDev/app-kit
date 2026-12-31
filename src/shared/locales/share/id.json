@@ -30,6 +30,7 @@
  "go.text-to-speech": "Dengarkan teks",
  "go.qr-code-scanner": "Pindai kode",
  "go.document-scanner": "Pindai dokumen",
+ "go.text-recognition": "Ambil teks",
  "slot.open": "Buka",
  "slot.background": "Latar belakang",
  "slot.logo": "Logo",

@@ -30,6 +30,7 @@
  "go.text-to-speech": "टेक्स्ट सुनें",
  "go.qr-code-scanner": "कोड स्कैन करें",
  "go.document-scanner": "दस्तावेज़ स्कैन करें",
+ "go.text-recognition": "टेक्स्ट निकालें",
  "slot.open": "खोलें",
  "slot.background": "पृष्ठभूमि",
  "slot.logo": "लोगो",

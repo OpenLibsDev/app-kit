@@ -30,6 +30,7 @@
  "go.text-to-speech": "האזנה לטקסט",
  "go.qr-code-scanner": "סריקת קוד",
  "go.document-scanner": "סריקת מסמך",
+ "go.text-recognition": "חילוץ טקסט",
  "slot.open": "פתיחה",
  "slot.background": "רקע",
  "slot.logo": "לוגו",
